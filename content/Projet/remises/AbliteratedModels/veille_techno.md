@@ -1,5 +1,5 @@
 +++
-title = "Veille technologique"
+title = "Veille technologique - Abliterated Models"
 weight = 1
 +++
 

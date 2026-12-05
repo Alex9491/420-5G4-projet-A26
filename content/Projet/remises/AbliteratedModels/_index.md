@@ -1,5 +1,5 @@
 +++
-title = "Obliterated Models"
+title = "Abliterated Models"
 weight = 1
 [params]
   author = 'Alex Boyajian, Tigran Michael Matinyan et Étienne Desaulniers'
