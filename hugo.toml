@@ -10,6 +10,7 @@ home = [ "HTML", "RSS", "SEARCH"]
   themeVariant = ["zen-light", "zen-dark"]
   collapsibleMenu = true
   alwaysopen = false
+  math = true
 
 # Hide the Home entry.
 # Default: false
@@ -48,8 +49,8 @@ disableInlineCopyToClipBoard = true
       [markup.goldmark.extensions.passthrough]
         enable = true
         [markup.goldmark.extensions.passthrough.delimiters]
-          block = [['\[', '\]'], ['$$', '$$']]
-          inline = [['\(', '\)'], ['$', '$']]
+          block = [['$$', '$$'], ['\[', '\]']]
+          inline = [['$', '$'], ['\(', '\)']]
       [markup.goldmark.extensions.typographer]
         apostrophe = '&rsquo;'
         disable = false

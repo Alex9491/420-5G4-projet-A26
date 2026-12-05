@@ -1,7 +1,8 @@
-+++
-title = "Veille technologique - Abliterated Models"
-weight = 1
-+++
+---
+title: "Veille technologique - Abliterated Models"
+weight: 1
+math: true
+---
 
 ## Informations sur l'outil utilisé
 
