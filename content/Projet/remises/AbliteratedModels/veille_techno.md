@@ -172,3 +172,16 @@ Cette correction élimine la quasi-totalité de la dégradation de perplexité s
 * **abliterator (failspy) :** <https://github.com/failspy/abliterator>
 * **Heretic (p-e-w) :** <https://github.com/p-e-w/heretic>
 * **OBLITERATUS (elder-plinius) :** <https://github.com/elder-plinius/OBLITERATUS>
+
+## Discussions
+
+### Semble-t-elle complète?
+
+La réponse du LLM est complète. Le contenu qu’il a rédigé couvre les notions nécessaires pour comprendre ce sujet, comme les concepts de base, les théories mathématiques, l’évolution du domaine, les outils possibles, les impacts, les limites et des sources vérifiables. Je pense que les théories mathématiques qu’il a abordées sont un peu trop complexes sur ce sujet, donc il faut connaître certaines bases avant d’aborder ce domaine.
+
+### 
+
+
+
+
+
