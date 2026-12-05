@@ -179,7 +179,14 @@ Cette correction élimine la quasi-totalité de la dégradation de perplexité s
 
 La réponse du LLM est complète. Le contenu qu’il a rédigé couvre les notions nécessaires pour comprendre ce sujet, comme les concepts de base, les théories mathématiques, l’évolution du domaine, les outils possibles, les impacts, les limites et des sources vérifiables. Je pense que les théories mathématiques qu’il a abordées sont un peu trop complexes sur ce sujet, donc il faut connaître certaines bases avant d’aborder ce domaine.
 
-### 
+### Comment ça se compare à un moteur de recherche?
+
+Le moteur de recherche présente surtout les informations en surface et donne une idée générale de la façon dont fonctionne un abliterated model, mais il n’explique pas concrètement comment il fonctionne réellement en interne. À l’inverse, la réponse de Gemini offre directement un résumé structuré avec des concepts concrets sur le domaine.
+
+### À un autre LLM
+
+
+
 
 
 
