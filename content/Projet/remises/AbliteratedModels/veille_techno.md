@@ -183,7 +183,14 @@ La réponse du LLM est complète. Le contenu qu’il a rédigé couvre les notio
 
 Le moteur de recherche présente surtout les informations en surface et donne une idée générale de la façon dont fonctionne un abliterated model, mais il n’explique pas concrètement comment il fonctionne réellement en interne. À l’inverse, la réponse de Gemini offre directement un résumé structuré avec des concepts concrets sur le domaine.
 
-### À un autre LLM
+### À un autre LLM?
+
+
+### À ce que vous connaissez déjà du sujet?
+
+Nous savions que ça existait, mais nous n’avions pas de connaissances sur ce sujet.
+
+### 
 
 
 
