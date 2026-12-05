@@ -192,4 +192,6 @@ Nous savions que ça existait, mais nous n’avions pas de connaissances sur ce 
 
 ### Avez-vous trouvé une page web qui contient déjà toutes ces informations ou suffisamment proche?
 
-Non, il n’y a aucune page web qui contient toutes les informations que le LLM a fournies, car les informations sur le domaine sont dispersées en plusieurs morceaux. La ressource qui explique le plus de concepts est la documentation de Maxime Labonne https://huggingface.co/blog/mlabonne/abliteration, qui aborde les concepts de base et du code sur le sujet, mais il n'y a pas d'explications détaillées sur les calculs mathématiques que Gemini a sortis lors du premier prompt.
+Non, il n’y a aucune page web qui contient toutes les informations que le LLM a fournies, car les informations sur le domaine sont dispersées en plusieurs morceaux. La documentation de Maxime Labonne https://huggingface.co/blog/mlabonne/abliteration aborde les concepts de base et du code sur le sujet, mais il n'y a pas d'explications détaillées sur les calculs mathématiques. Cependant, les calculs mathématiques que Gemini a sortis lors du premier prompt proviennent de l’article scientifique d’Arditi et al. Lien: https://arxiv.org/pdf/2406.11717
+
+### 
