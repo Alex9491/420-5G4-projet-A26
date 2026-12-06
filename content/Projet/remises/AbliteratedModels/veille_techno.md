@@ -185,7 +185,7 @@ Le moteur de recherche présente surtout les informations en surface et donne un
 
 ### À un autre LLM?
 
-
+[Cliquer pour aller à la section comparaison méthodologique](#comparaison-méthodologique)
 
 ### À ce que vous connaissez déjà du sujet?
 
@@ -221,7 +221,7 @@ Finalement, il a retrouvé 4 dépôts GitHub de logiciels et frameworks open-sou
 - Lien : <https://github.com/elder-plinius/OBLITERATUS>
 
 Ces 4 liens GitHub fonctionnent et leurs descriptions correspondent aux dépôts originaux. Toutefois, en raison de la date de coupure des connaissances du LLM.
-Il ne mentionne pas que le projet populaire *Heretic* a récemment été abandonné et archivé, car son propriétaire est décédé le 29 novembre 2026.
+Il ne mentionne pas que le projet populaire *Heretic* a récemment été abandonné et archivé, car son propriétaire est malheuresement décédé le 29 novembre 2026.
 
 Bref, Gemini résume fidèlement les articles scientifiques et les dépôts GitHub existants, mais il extrapole certains éléments, comme le lien qui retourne une erreur 404, et il n'y a aucune source sur le mécanisme AMRA qu'il a décidé d'aborder dans sa réponse.
 
