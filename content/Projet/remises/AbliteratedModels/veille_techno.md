@@ -226,3 +226,9 @@ Il ne mentionne pas que le projet populaire *Heretic* a récemment été abandon
 Bref, Gemini résume fidèlement les articles scientifiques et les dépôts GitHub existants, mais il extrapole certains éléments, comme le lien qui retourne une erreur 404, et il n'y a aucune source sur le mécanisme AMRA qu'il a décidé d'aborder dans sa réponse.
 
 ## Comparaison méthodologique
+
+## Source pivot 
+
+## Le corpus pour les notes de cours
+
+## Quelques sources réseaux sociaux / chaine youtube
