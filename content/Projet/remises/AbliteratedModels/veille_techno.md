@@ -42,7 +42,13 @@ Pour trouver cet axe sans deviner, on fait passer deux petits lots de phrases da
 1. Des **requêtes sensibles** que le modèle refuse habituellement.
 2. Des **requêtes inoffensives** auxquelles il répond normalement.
 
-On observe les états internes moyens générés par le modèle pour les deux groupes, puis on calcule simplement la **différence entre les deux moyennes** (*difference-in-means*). Ce qui distingue les deux groupes correspond à la direction associée au refus.
+On observe les états internes moyens générés par le modèle pour les deux groupes, puis on calcule simplement la **différence entre les deux moyennes** (*difference-in-means*) à chaque couche $l$ :
+
+$$
+r^{(l)} = \frac{1}{|\mathcal{D}_{\text{harmful}}|} \sum_{t \in \mathcal{D}_{\text{harmful}}} x^{(l)}(t) - \frac{1}{|\mathcal{D}_{\text{harmless}}|} \sum_{t \in \mathcal{D}_{\text{harmless}}} x^{(l)}(t)
+$$
+
+Ce qui distingue les deux groupes correspond à la direction associée au refus.
 
 #### Étape 3 : Effacer cette direction de façon permanente
 Plutôt que d'intervenir manuellement à chaque question posée par l'utilisateur, on applique une opération géométrique appelée **orthogonalisation des poids** sur les matrices internes qui écrivent dans le flux résiduel. Concrètement, on ajuste les poids du modèle pour qu'ils ne puissent plus produire de composante dans la direction du refus. Le modèle devient alors structurellement incapable d'activer ce réflexe, tout en conservant l'essentiel de son vocabulaire, de sa grammaire et de ses connaissances.
@@ -131,7 +137,7 @@ Face à la facilité de l'abliteration, de nouvelles défenses cherchent à rend
 
 ### Semble-t-elle complète?
 
-La réponse du LLM est complète. Le contenu qu’il a rédigé couvre les notions nécessaires pour comprendre ce sujet, comme les concepts de base, les théories mathématiques, l’évolution du domaine, les outils possibles, les impacts, les limites et des sources vérifiables. Je pense que les théories mathématiques qu’il a abordées sont un peu trop complexes sur ce sujet, donc il faut connaître certaines bases avant d’aborder ce domaine.
+La réponse du LLM est complète. Elle explique le sujet en termes simples et couvre les notions essentielles : le fonctionnement en trois étapes (avec la formule mathématique de la direction de refus), les caractéristiques clés en utilisant un tableau comparatif, l'utilité, les limites, les défenses récentes et 20 sources vérifiables. Cependant, pour rester vulgarisée, elle ne contient pas d'exemples de code.
 
 ### Comment ça se compare à un moteur de recherche?
 
@@ -147,37 +153,46 @@ Nous savions que ça existait, mais nous n’avions pas de connaissances sur ce 
 
 ### Avez-vous trouvé une page web qui contient déjà toutes ces informations ou suffisamment proche?
 
-Non, il n’y a aucune page web qui contient toutes les informations que le LLM a fournies, car les informations sur le domaine sont dispersées en plusieurs morceaux. La documentation de Maxime Labonne https://huggingface.co/blog/mlabonne/abliteration aborde les concepts de base et du code sur le sujet, mais il n'y a pas d'explications détaillées sur les calculs mathématiques. Cependant, les calculs mathématiques que Gemini a sortis lors du premier prompt proviennent de l’article scientifique d’Arditi et al. Lien: https://arxiv.org/pdf/2406.11717
+Non, aucune page web unique ne regroupe toutes ces informations, car elles sont dispersées entre plusieurs sources. Le billet de Maxime Labonne (<https://huggingface.co/blog/mlabonne/abliteration>) explique bien les bases avec du code, mais date de 2024 et ne couvre pas les avancées récentes. Pour la théorie rigoureuse évaluée par les pairs, il faut consulter l'article d'Arditi et al. (<https://arxiv.org/abs/2406.11717>), complété par des prépublications récentes sur arXiv (ex. <https://arxiv.org/abs/2512.13655>, <https://arxiv.org/abs/2607.17427>).
 
 ## Audit des citations
 
-En regardant les sources qu’a trouvées le premier LLM Gemini, on voit qu’il a trouvé 4 documentations scientifiques sur le *machine learning* :
+En regardant les sources qu'a trouvées Gemini 4 Neon (mode High), on voit qu'il cite 12 articles scientifiques sur arXiv :
 
 - Lien : <https://arxiv.org/abs/2406.11717>
 - Lien : <https://arxiv.org/abs/2406.04313>
-- Lien : <https://arxiv.org/abs/2312.06681>
 - Lien : <https://arxiv.org/abs/2502.17420>
+- Lien : <https://arxiv.org/abs/2505.19056>
+- Lien : <https://arxiv.org/abs/2507.03167>
+- Lien : <https://arxiv.org/abs/2512.13655>
+- Lien : <https://arxiv.org/abs/2605.26526>
+- Lien : <https://arxiv.org/abs/2605.26772>
+- Lien : <https://arxiv.org/abs/2607.05842>
+- Lien : <https://arxiv.org/abs/2607.17427>
+- Lien : <https://arxiv.org/abs/2608.18093>
+- Lien : <https://arxiv.org/abs/2611.17846>
 
-Ces sources sont fiables et il a utilisé le document scientifique <https://arxiv.org/abs/2406.11717> pour trouver la formule mathématique qu’il aborde dans sa réponse sous le sous-titre « Extraction de la direction de refus par paires contrastives ». La formule scientifique dans le document se trouve à la page 4, section 2.3.
+Ces 12 liens fonctionnent et ces sources sont fiables. Gemini a notamment utilisé le document scientifique <https://arxiv.org/abs/2406.11717> pour la formule mathématique abordée sous le sous-titre « Étape 2 : Repérer la « direction du refus » par comparaison » (la formule scientifique se trouve à la page 4, section 2.3 du document). Toutefois, il ne précise pas que plusieurs articles de 2025–2026 sont encore des prépublications (*preprints*) et simplifie légèrement les nuances sur AMRA (`2608.18093`) et ART (`2605.26526`).
 
-Il a aussi trouvé 2 articles sur Hugging Face :
+Il a aussi trouvé 3 ressources sur Hugging Face :
 
 - Lien : <https://huggingface.co/blog/mlabonne/abliteration>
-- Lien : <https://huggingface.co/mlabonne/Meta-Llama-3-8B-Instruct-abliterated>
+- Lien : <https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration>
+- Lien : <https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated>
 
-Le premier lien est l'article de Monsieur Maxime Labonne qui parle des concepts sur notre sujet, mais le deuxième lien retourne une erreur 404, alors il a inventé cela.
+Les trois liens fonctionnent et correspondent bien à leur description, mais les deux billets de blogue restent des sources communautaires non évaluées par les pairs.
 
-Finalement, il a retrouvé 4 dépôts GitHub de logiciels et frameworks open-source :
+Finalement, il a retrouvé 5 dépôts GitHub open-source :
 
+- Lien : <https://github.com/andyrdt/refusal_direction>
 - Lien : <https://github.com/TransformerLensOrg/TransformerLens>
-- Lien : <https://github.com/failspy/abliterator>
+- Lien : <https://github.com/FailSpy/abliterator>
 - Lien : <https://github.com/p-e-w/heretic>
 - Lien : <https://github.com/elder-plinius/OBLITERATUS>
 
-Ces 4 liens GitHub fonctionnent et leurs descriptions correspondent aux dépôts originaux. Toutefois, en raison de la date de coupure des connaissances du LLM.
-Il ne mentionne pas que le projet populaire *Heretic* a récemment été abandonné et archivé, car son propriétaire est malheuresement décédé le 29 novembre 2026.
+Ces 5 liens fonctionnent et leurs descriptions sont exactes. Grâce à la recherche web, Gemini est aussi à jour en mentionnant que *Heretic* a été archivé le 28 novembre 2026.
 
-Bref, Gemini résume fidèlement les articles scientifiques et les dépôts GitHub existants, mais il extrapole certains éléments, comme le lien qui retourne une erreur 404, et il n'y a aucune source sur le mécanisme AMRA qu'il a décidé d'aborder dans sa réponse.
+Bref, Gemini 4 Neon résume fidèlement les 20 sources citées sans inventer d'URL, mais la vérification des originaux reste nécessaire pour distinguer les prépublications et corriger de légers raccourcis sur AMRA et ART.
 
 ## Comparaison méthodologique
 
