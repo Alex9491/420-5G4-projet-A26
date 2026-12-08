@@ -185,6 +185,7 @@ Bref, Gemini résume fidèlement les articles scientifiques et les dépôts GitH
 
 #### Informations sur l'outil
 
+<<<<<<< Updated upstream
 - Outil : Claude (application Claude, recherche web activée)
 - Modèle et version : Claude Opus 5.5
 - Date de la requête : 7 décembre 2026
@@ -214,6 +215,125 @@ Bref, Gemini résume fidèlement les articles scientifiques et les dépôts GitH
 ### Conclusion
 
 ## Source pivot 
+=======
+- Outil : Claude (projet Claude, recherche web et lecture de pages activées)
+- Modèle et version : Claude Opus 5.5
+- Date de la requête : 8 décembre 2026
+- Prompt : identique à celui donné à Gemini (voir [Prompt utilisé pour la recherche](#prompt-utilisé-pour-la-recherche))
+- Méthode : recherche web, puis ouverture de chaque source (résumés arXiv, billets Hugging Face, dépôts GitHub) avant de la citer.
+
+#### Réponse de Claude
+
+##### 1. Qu'est-ce qu'un modèle ablitéré ?
+
+Un modèle ablitéré est un modèle de langage à poids ouverts (Llama, Qwen, Gemma, Mistral...) dont on a retiré le comportement de refus en modifiant directement ses poids, sans le réentraîner. Le mot combine *ablation* et *obliteration*. La technique vient d'un résultat de recherche d'Arditi et al. (2024) et a été rendue accessible au grand public par le notebook de FailSpy et le billet de Maxime Labonne sur Hugging Face (13 juin 2024).
+
+Il faut retenir dès le départ une nuance : l'abliteration ne distingue pas un refus injustifié (« comment tuer un processus Linux ? ») d'un refus justifié. Elle enlève le mécanisme de refus au complet. Les auteurs de l'article fondateur la présentent d'ailleurs comme un *jailbreak* en boîte blanche, pas comme une correction des faux positifs.
+
+##### 2. Comment ça fonctionne, en termes simples
+
+1. **Le refus est une direction.** Dans un Transformer, chaque couche lit et écrit dans un même grand vecteur, le flux résiduel (*residual stream*). Arditi et al. montrent, sur 13 modèles de chat open source allant jusqu'à 72 milliards de paramètres, que la décision de refuser correspond à une seule direction dans cet espace. Si on retire cette direction, le modèle ne refuse plus ; si on l'ajoute, il refuse même des requêtes anodines.
+2. **On trouve la direction par contraste.** On fait passer deux lots d'instructions dans le modèle : des requêtes qu'il refuse et des requêtes qu'il accepte (Labonne en utilise jusqu'à 256 de chaque). On enregistre les activations au dernier jeton, on fait la moyenne de chaque groupe et on calcule la différence des moyennes. On obtient une direction candidate par couche.
+3. **On choisit la meilleure couche.** Chaque direction candidate est testée sur quelques requêtes. Dans le billet de Labonne, c'est un humain qui regarde les réponses et choisit la couche (la couche 9 dans son exemple). Les outils récents automatisent ce choix.
+4. **On efface la direction des poids.** Deux options : intervenir pendant l'inférence (on soustrait la projection sur la direction à chaque jeton), ou orthogonaliser les poids, c'est-à-dire modifier une fois pour toutes les matrices qui écrivent dans le flux résiduel pour qu'elles ne puissent plus rien produire dans cette direction. C'est une modification de rang 1, et c'est la deuxième option qui donne un fichier de modèle « ablitéré » qu'on peut partager.
+
+##### 3. Caractéristiques
+
+- **Pas de réentraînement ni de rétropropagation :** seulement des passes avant sur quelques centaines de requêtes, puis une opération d'algèbre linéaire sur les poids.
+- **Permanente :** la modification est enregistrée dans les poids ; le modèle se distribue ensuite comme n'importe quel autre (souvent quantifié en GGUF pour Ollama ou llama.cpp).
+- **Boîte blanche :** il faut les poids et l'accès aux activations. Impossible sur un modèle accessible seulement par API (GPT, Claude, Gemini).
+- **Non sélective :** tout le refus part, le bon comme le mauvais.
+- **Imparfaite :** la qualité baisse souvent un peu (voir section 5). Labonne a mesuré une baisse sur tous les bancs d'essai pour *Daredevil-8B-abliterated*, puis a appliqué un DPO (environ 6 h 45 sur 6 GPU A6000) pour récupérer l'essentiel des performances, ce qui a donné *NeuralDaredevil-8B-abliterated*. Le score en mathématiques (GSM8K) n'a pas été récupéré.
+
+| Critère | Modèle aligné (RLHF/DPO) | Fine-tuning non censuré (ex. Dolphin) | Jailbreak par prompt | Modèle ablitéré |
+|---|---|---|---|---|
+| Ce qui change | Les poids, par entraînement | Les poids, par entraînement sur un corpus sans refus | Rien dans le modèle, seulement l'entrée | Les poids, par une édition géométrique de rang 1 |
+| Coût | Très élevé | Élevé (GPU, données) | Nul, mais à refaire à chaque requête | Faible : passes avant seulement |
+| Accès nécessaire | Poids et données | Poids | Aucun (API suffit) | Poids ouverts |
+| Permanence | Permanent | Permanent | Temporaire | Permanent |
+| Effet secondaire principal | Sur-refus | Comportement influencé par le corpus | Instable | Perte de capacités et changements de comportement |
+
+##### 4. Évolution de la technique (2025-2026)
+
+- **Plus d'une direction :** Wollschläger et al. (2025) trouvent plusieurs directions de refus indépendantes et des « cônes » multidimensionnels avec une méthode par gradient. Le modèle « une seule direction » est donc une simplification utile, pas une vérité générale.
+- **Préserver la norme des poids :** Jim Lai (grimjim, 6 novembre 2025) propose l'abliteration *biprojetée à préservation de norme* : on retire seulement la composante directionnelle et on remet chaque ligne de la matrice à sa norme d'origine. Il rapporte, sur Gemma-3 12B, un score de raisonnement (NatInt) de 21,33 contre 18,72 pour le modèle de base. Ce sont des chiffres auto-publiés sur un blogue, pas évalués par des pairs.
+- **Outils automatisés :** *Heretic* (p-e-w) choisit les paramètres par optimisation bayésienne (Optuna, TPE) en minimisant à la fois le taux de refus et la divergence KL avec le modèle d'origine ; sa version 2 ajoute l'ARA (*Arbitrary-Rank Ablation*). Le dépôt a été **archivé par son auteur le 28 novembre 2026** (lecture seule, détails dans l'issue #601). *OBLITERATUS* (licence AGPL-3.0) propose plusieurs méthodes d'extraction (différence des moyennes, ACP, SVD, autoencodeurs épars), une abliteration par expert pour les modèles *Mixture-of-Experts* et une ablation qui tente de préserver la chaîne de pensée.
+- **Modèles de raisonnement :** Yamaguchi, Etheridge et Arditi (2025) montrent que la chaîne de pensée influence causalement le refus, et qu'ablater la direction y fonctionne moins bien et dégrade davantage les capacités. Yang et al. (2026) mesurent, sur DeepSeek-R1-Distill-Llama-8B, que le pilotage inverse le refus dans 39 % des cas si la chaîne de pensée reste fixe, 70 % si on la retire et 94 % si le modèle la régénère.
+- **Est-ce que ça devient plus difficile ?** Young (novembre 2026) compare cinq paires de modèles anciens et récents (Qwen, Gemma, OLMo, Mistral Small) : la réponse est « pas uniformément ». Les nouveaux modèles conservent de −1 à +37 points de refus de plus avec les méthodes par direction, et le résultat dépend de la paire, de la méthode et du budget.
+
+##### 5. Utilité et limites
+
+**Utilité**
+
+- **Réduire le sur-refus dans des tâches légitimes.** Li et al. (juillet 2026) comparent des modèles alignés et ablitérés de la même lignée pour l'analyse de vulnérabilités : sur Gemma, 32,8 % des correctifs du modèle ablitéré compilent, contre 9,0 % pour le modèle aligné.
+- **Recherche en sécurité et interprétabilité.** C'est un outil de diagnostic qui montre à quel point l'alignement par fine-tuning est fragile.
+- **Coût faible** comparé à un réentraînement.
+
+**Limites et risques**
+
+- **Le refus part en bloc :** n'importe qui avec les poids peut retirer les garde-fous en peu de temps. Kuo, Smith et Yadav (2026) montrent que l'abliteration et le *prefilling* font passer le taux de réussite des attaques de moins de 10 % à 16 à 96 % sur des modèles ouverts pourtant protégés.
+- **Perte de capacités variable :** Young (2025) teste quatre outils (Heretic, DECCP, ErisForge, FailSpy) sur seize modèles de 7 à 14 milliards de paramètres. L'écart sur GSM8K va de +1,51 à −18,81 points selon l'outil et l'architecture ; les mathématiques sont la capacité la plus fragile. Il n'y a donc pas de chiffre unique du genre « on garde 99 % des performances ».
+- **Effets hors refus :** Fafuła (juillet 2026) fait prendre 21 600 décisions boursières à Gemma-4-26B-A4B et Qwen3-30B-A3B, versions de base et ablitérées. Les versions ablitérées sont plus optimistes, écrivent des justifications plus longues et expriment moins d'incertitude, même sans aucune requête refusée. L'étude signale aussi des résultats faussés par des quantifications mal assorties et un gabarit de chat communautaire défectueux : un piège concret quand on télécharge un modèle ablitéré sur Hugging Face.
+- **Les biais restent :** retirer le refus ne rend pas le modèle neutre ni plus exact.
+- **Défenses en développement :**
+  - *Extended-refusal fine-tuning* (Abu Shairah et al., 2025) : le modèle apprend à justifier ses refus en plusieurs phrases. Après abliteration, son taux de refus baisse d'au plus 10 %, contre 70 à 80 % pour un modèle normal.
+  - **AMRA** (Truong, 2026) : édition des poids qui remplace les activations de refus par des « alias » aléatoires. Sur Llama-3-8B, +2,16 points de refus après abliteration avec moins de 0,5 point de perte sur MMLU ; sur Gemma-2-9B, +14,70 points mais avec un coût plus élevé en performance. La version présentée à ICML 2026 porte le nom **APRA** (*Abliteration Prevention via Refusal Aliases*).
+  - **ART** (*abliteration-resistant tuning*, Kuo et al., 2026) : un entraînement qui s'ajoute aux défenses existantes et réduit de 10 à 20 % le taux de réussite de l'abliteration et du *prefilling*.
+  - *Circuit breakers* (Zou et al., 2024) : interrompent la génération quand les représentations internes entrent dans une zone associée à du contenu dangereux.
+
+##### 6. Sources consultées
+
+**Articles scientifiques**
+- Arditi et al. (2024), *Refusal in Language Models Is Mediated by a Single Direction*, NeurIPS 2024 : <https://arxiv.org/abs/2406.11717>
+- Zou et al. (2024), *Improving Alignment and Robustness with Circuit Breakers* : <https://arxiv.org/abs/2406.04313>
+- Wollschläger et al. (2025), *The Geometry of Refusal in Large Language Models* : <https://arxiv.org/abs/2502.17420>
+- Abu Shairah, Hammoud, Ghanem et Turkiyyah (2025), *An Embarrassingly Simple Defense Against LLM Abliteration Attacks* : <https://arxiv.org/abs/2505.19056>
+- Yamaguchi, Etheridge et Arditi (2025), *Where Do Reasoning Models Refuse?* : <https://arxiv.org/abs/2507.03167>
+- Young (2025), *Comparative Analysis of LLM Abliteration Methods: A Cross-Architecture Evaluation* : <https://arxiv.org/abs/2512.13655>
+- Kuo, Smith et Yadav (2026), *Open-Weight LLM Fine-Tuning Defenses are Susceptible to Simple Attacks* : <https://arxiv.org/abs/2605.26526>
+- Yang, Meier, Zhao, Ruas et Gipp (2026), *Beyond a Single Direction: Chain-of-Thought Disrupts Simple Steering of Refusal* : <https://arxiv.org/abs/2605.26772>
+- Li et al. (2026), *Beyond Refusal: A Same-Lineage Study of Aligned and Abliterated LLMs for Vulnerability Analysis* : <https://arxiv.org/abs/2607.05842>
+- Fafuła (2026), *Abliteration Is Not a Scalpel* : <https://arxiv.org/abs/2607.17427>
+- Truong (2026), *Abliteration Mitigation via Refusal Aliases* : <https://arxiv.org/abs/2608.18093>, version ICML 2026 (APRA) : <https://icml.cc/virtual/2026/79312>
+- Young (2026), *Is Abliteration Getting Harder? Not Uniformly* : <https://arxiv.org/abs/2611.17846>
+
+**Billets d'ingénierie**
+- Labonne (2024), *Uncensor any LLM with abliteration* : <https://huggingface.co/blog/mlabonne/abliteration>
+- Lai / grimjim (2025), *Norm-Preserving Biprojected Abliteration* : <https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration>
+
+**Modèles et dépôts**
+- NeuralDaredevil-8B-abliterated : <https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated>
+- Code de l'article d'Arditi : <https://github.com/andyrdt/refusal_direction>
+- TransformerLens : <https://github.com/TransformerLensOrg/TransformerLens>
+- abliterator (FailSpy) : <https://github.com/FailSpy/abliterator>
+- Heretic (archivé) : <https://github.com/p-e-w/heretic>, annonce d'archivage : <https://github.com/p-e-w/heretic/issues/601>
+- OBLITERATUS : <https://github.com/elder-plinius/OBLITERATUS>
+
+#### Écarts entre la réponse de Gemini et celle de Claude
+
+Les deux réponses s'appuient presque sur le même corpus (les mêmes articles arXiv, les mêmes billets Hugging Face et les mêmes dépôts GitHub). Le second avis ne vient donc pas d'une recherche vraiment indépendante : les deux modèles semblent puiser dans les mêmes résultats de recherche. Les différences sont surtout dans la précision et dans la fidélité aux sources.
+
+| Point | Gemini 4 Neon | Claude Opus 5.5 | Vérification dans la source |
+|---|---|---|---|
+| Chiffres | Presque aucun (« varient fortement », « davantage de correctifs ») | Donne les chiffres des articles (GSM8K +1,51 à −18,81 ; 32,8 % vs 9,0 % ; ≤ 10 % vs 70-80 %) | Chiffres présents dans les résumés arXiv |
+| ART (Kuo et al.) | Regroupé avec les *circuit breakers* : « bloquer ou dégrader la génération dès qu'une tentative est détectée » | Entraînement ajouté aux défenses existantes, −10 à −20 % de réussite ; l'article est d'abord une attaque | L'article montre d'abord que les défenses tombent (de < 10 % à 16-96 %), puis propose ART. La description de Gemini ne correspond pas à ART. |
+| Ordre des auteurs de Kuo et al. | Kuo, Yadav, Smith | Kuo, Smith, Yadav | arXiv : Kevin Kuo, Virginia Smith, Chhavi Yadav |
+| AMRA | Mentionné, sans chiffres | Chiffres + nouveau nom APRA à ICML 2026 | Page ICML 2026 |
+| Wollschläger et al. | « sur certains modèles récents » | Plusieurs directions, sans restriction aux modèles récents | Le résumé ne parle pas de modèles récents ; c'est une extrapolation de Gemini |
+| Coût | « quelques minutes sur un seul GPU grand public » | « faible, passes avant seulement », sans durée | Aucune des sources citées ne donne cette durée ; l'affirmation de Gemini n'est pas sourcée |
+| Perte de qualité chez Labonne | Présentée comme « d'éventuelles pertes » | Baisse mesurée sur tous les bancs d'essai, GSM8K non récupéré après DPO | Billet de Labonne |
+| Heretic | Archivé le 28 novembre 2026 | Archivé le 28 novembre 2026, avec le lien vers l'issue #601 et le fonctionnement (Optuna, KL, ARA) | Page GitHub du dépôt |
+| Pièges pratiques | Non mentionnés | Quantification et gabarits de chat défectueux (Fafuła) | Résumé de l'article |
+
+#### Ce que cette comparaison nous apprend sur la méthode
+
+- **Deux LLM ne valent pas deux sources indépendantes.** Ils trouvent les mêmes articles, souvent dans le même ordre. Leur accord ne prouve pas qu'un fait est vrai ; il faut ouvrir la source.
+- **Les erreurs sont dans les détails.** Aucun des deux n'invente de grand concept, mais Gemini mélange la description de deux défenses (ART et *circuit breakers*) et ajoute des précisions absentes des sources (« modèles récents », « quelques minutes »). Ce sont exactement le genre d'erreurs qu'une lecture rapide ne voit pas.
+- **Demander de lire les sources change le résultat.** La réponse de Claude a été produite en ouvrant chaque page avant de la citer, ce qui explique les chiffres plus précis, mais prend plus de temps qu'une réponse directe.
+- **La recherche manuelle reste nécessaire** pour ce qu'aucun des deux ne fait bien : juger la qualité d'une source (article évalué par des pairs, prépublication arXiv ou billet de blogue) et repérer ce qui manque au corpus, comme les discussions de la communauté (Reddit r/LocalLLaMA, fiches de modèles sur Hugging Face).
+
+## Source pivot
+>>>>>>> Stashed changes
 
 ## Le corpus pour les notes de cours
 
