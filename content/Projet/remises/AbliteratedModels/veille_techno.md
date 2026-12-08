@@ -334,4 +334,4 @@ Les deux réponses s'appuient presque sur le même corpus (les mêmes articles a
 
 ## Quelques sources réseaux sociaux / chaine youtube
 - *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk
-- 
+- *Whats a abliterated model?* https://www.youtube.com/shorts/7EOZ1cyVOeo
