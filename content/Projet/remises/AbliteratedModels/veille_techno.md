@@ -194,43 +194,11 @@ Ces 5 liens fonctionnent et leurs descriptions sont exactes. Grâce à la recher
 
 Bref, Gemini 4 Neon résume fidèlement les 20 sources citées sans inventer d'URL, mais la vérification des originaux reste nécessaire pour distinguer les prépublications et corriger de légers raccourcis sur AMRA et ART.
 
-## Comparaison méthodologique
 
 ### Second LLM : Claude
 
 #### Informations sur l'outil
 
-<<<<<<< Updated upstream
-- Outil : Claude (application Claude, recherche web activée)
-- Modèle et version : Claude Opus 5.5
-- Date de la requête : 7 décembre 2026
-- Prompt : identique à celui donné à Gemini (voir [Prompt utilisé pour la recherche](#prompt-utilisé-pour-la-recherche))
-
-#### Réponse de Claude
-
-### Recherche manuelle
-
-#### Outils et mots-clés utilisés
-
-#### Résultats
-
-### Comparaison méthodologique
-
-| Contrainte | Gemini (Hydrogen, medium) | Claude (Opus 5.5) | Recherche manuelle |
-| :--- | :--- | :--- | :--- |
-| **Temps et effort** | ~1 minute | ~1 minute | ~30 minutes |
-| **Structure des réponses** | Réponse longue, 6 sections, formules mathématiques, 1 tableau | Réponse moyenne, 6 sections, 1 tableau | Longue, court |
-| **Sources trouvées** | 10 URL (4 arXiv, 2 Hugging Face, 4 GitHub) | 17 URL (10 arXiv, 2 billets, 5 dépôts/modèles) | Documents scientifiques, dépôts Git, des articles |
-| **Validité des sources** | 9 valides, 1 faux lien | Toutes les sources sont valides, inclut l'archive de *Heretic* | Tout est valide |
-| **Exactitude des faits** | Très précis sur les calculs mathématiques inclut la formule, mais n'a pas vu qu'un des dépôts est archivé | Très précis | 100 % |
-| **Informations inventées** | 1 fausse URL + aucune source sur AMRA | Aucune source cité pour AMRA | N/A |
-| **Actualité** | Ne sait pas que *Heretic* est archivé | Inclut l'archive de *Heretic* et est à jour | 100 % |
-| **Éléments manquants** | Manque quelques sources sorties par Claude et le statut archivé de *Heretic* | Manque les équations mathématiques détaillées | N/A |
-
-### Conclusion
-
-## Source pivot 
-=======
 - Outil : Claude (projet Claude, recherche web et lecture de pages activées)
 - Modèle et version : Claude Opus 5.5
 - Date de la requête : 8 décembre 2026
@@ -347,9 +315,23 @@ Les deux réponses s'appuient presque sur le même corpus (les mêmes articles a
 - **Demander de lire les sources change le résultat.** La réponse de Claude a été produite en ouvrant chaque page avant de la citer, ce qui explique les chiffres plus précis, mais prend plus de temps qu'une réponse directe.
 - **La recherche manuelle reste nécessaire** pour ce qu'aucun des deux ne fait bien : juger la qualité d'une source (article évalué par des pairs, prépublication arXiv ou billet de blogue) et repérer ce qui manque au corpus, comme les discussions de la communauté (Reddit r/LocalLLaMA, fiches de modèles sur Hugging Face).
 
+### Comparaison méthodologique
+
+| Contrainte | Gemini 4 Neon (High) | Claude (Opus 5.5) | Recherche manuelle |
+| :--- | :--- | :--- | :--- |
+| **Temps et effort** | ~1 minute | ~1 minute | ~30 minutes |
+| **Structure des réponses** | Réponse moyenne, 6 sections, 1 formule mathématique, 1 tableau | Réponse moyenne, 6 sections, 1 tableau | Longue, court |
+| **Sources trouvées** | 20 URL (12 arXiv, 3 Hugging Face, 5 GitHub) | 22 URL (13 arXiv/ICML, 2 billets, 6 dépôts/modèles, 1 issue GitHub) | Documents scientifiques, dépôts Git, des articles |
+| **Validité des sources** | Toutes les sources sont valides, inclut l'archive de *Heretic* | Toutes les sources sont valides, inclut l'archive de *Heretic* (avec lien issue #601) | Tout est valide |
+| **Exactitude des faits** | Globalement fidèle, inclut la formule d'Arditi et al., mais amalgame ART avec les *circuit breakers* et omet les chiffres des benchmarks | Très précis, inclut les chiffres exacts des articles et le nouveau nom APRA (ICML 2026) | 100 % |
+| **Informations inventées** | Aucune URL inventée, mais quelques extrapolations mineures (« modèles récents », « quelques minutes », ordre des auteurs de Kuo et al.) | Aucune | N/A |
+| **Actualité** | À jour (inclut les articles de 2026 et l'archive de *Heretic* du 28 novembre 2026) | À jour (inclut les articles de 2026, ICML 2026 et l'archive de *Heretic*) | 100 % |
+| **Éléments manquants** | Manque les chiffres des benchmarks, la distinction *preprints* vs articles évalués par les pairs, et les pièges pratiques (quantification, gabarits de chat) | Manque la formule mathématique détaillée | N/A |
+
 ## Source pivot
->>>>>>> Stashed changes
 
 ## Le corpus pour les notes de cours
 
 ## Quelques sources réseaux sociaux / chaine youtube
+- *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk
+- 
