@@ -131,19 +131,89 @@ Face à la facilité de l'abliteration, de nouvelles défenses cherchent à rend
 
 ### Semble-t-elle complète?
 
+La réponse du LLM est complète. Le contenu qu’il a rédigé couvre les notions nécessaires pour comprendre ce sujet, comme les concepts de base, les théories mathématiques, l’évolution du domaine, les outils possibles, les impacts, les limites et des sources vérifiables. Je pense que les théories mathématiques qu’il a abordées sont un peu trop complexes sur ce sujet, donc il faut connaître certaines bases avant d’aborder ce domaine.
+
 ### Comment ça se compare à un moteur de recherche?
+
+Le moteur de recherche présente surtout les informations en surface et donne une idée générale de la façon dont fonctionne un abliterated model, mais il n’explique pas concrètement comment il fonctionne réellement en interne. À l’inverse, la réponse de Gemini offre directement un résumé structuré avec des concepts concrets sur le domaine.
 
 ### À un autre LLM?
 
+[Cliquer pour aller à la section comparaison méthodologique](#comparaison-méthodologique)
+
 ### À ce que vous connaissez déjà du sujet?
+
+Nous savions que ça existait, mais nous n’avions pas de connaissances sur ce sujet.
 
 ### Avez-vous trouvé une page web qui contient déjà toutes ces informations ou suffisamment proche?
 
+Non, il n’y a aucune page web qui contient toutes les informations que le LLM a fournies, car les informations sur le domaine sont dispersées en plusieurs morceaux. La documentation de Maxime Labonne https://huggingface.co/blog/mlabonne/abliteration aborde les concepts de base et du code sur le sujet, mais il n'y a pas d'explications détaillées sur les calculs mathématiques. Cependant, les calculs mathématiques que Gemini a sortis lors du premier prompt proviennent de l’article scientifique d’Arditi et al. Lien: https://arxiv.org/pdf/2406.11717
+
 ## Audit des citations
+
+En regardant les sources qu’a trouvées le premier LLM Gemini, on voit qu’il a trouvé 4 documentations scientifiques sur le *machine learning* :
+
+- Lien : <https://arxiv.org/abs/2406.11717>
+- Lien : <https://arxiv.org/abs/2406.04313>
+- Lien : <https://arxiv.org/abs/2312.06681>
+- Lien : <https://arxiv.org/abs/2502.17420>
+
+Ces sources sont fiables et il a utilisé le document scientifique <https://arxiv.org/abs/2406.11717> pour trouver la formule mathématique qu’il aborde dans sa réponse sous le sous-titre « Extraction de la direction de refus par paires contrastives ». La formule scientifique dans le document se trouve à la page 4, section 2.3.
+
+Il a aussi trouvé 2 articles sur Hugging Face :
+
+- Lien : <https://huggingface.co/blog/mlabonne/abliteration>
+- Lien : <https://huggingface.co/mlabonne/Meta-Llama-3-8B-Instruct-abliterated>
+
+Le premier lien est l'article de Monsieur Maxime Labonne qui parle des concepts sur notre sujet, mais le deuxième lien retourne une erreur 404, alors il a inventé cela.
+
+Finalement, il a retrouvé 4 dépôts GitHub de logiciels et frameworks open-source :
+
+- Lien : <https://github.com/TransformerLensOrg/TransformerLens>
+- Lien : <https://github.com/failspy/abliterator>
+- Lien : <https://github.com/p-e-w/heretic>
+- Lien : <https://github.com/elder-plinius/OBLITERATUS>
+
+Ces 4 liens GitHub fonctionnent et leurs descriptions correspondent aux dépôts originaux. Toutefois, en raison de la date de coupure des connaissances du LLM.
+Il ne mentionne pas que le projet populaire *Heretic* a récemment été abandonné et archivé, car son propriétaire est malheuresement décédé le 29 novembre 2026.
+
+Bref, Gemini résume fidèlement les articles scientifiques et les dépôts GitHub existants, mais il extrapole certains éléments, comme le lien qui retourne une erreur 404, et il n'y a aucune source sur le mécanisme AMRA qu'il a décidé d'aborder dans sa réponse.
 
 ## Comparaison méthodologique
 
-## Source pivot
+### Second LLM : Claude
+
+#### Informations sur l'outil
+
+- Outil : Claude (application Claude, recherche web activée)
+- Modèle et version : Claude Opus 5.5
+- Date de la requête : 7 décembre 2026
+- Prompt : identique à celui donné à Gemini (voir [Prompt utilisé pour la recherche](#prompt-utilisé-pour-la-recherche))
+
+#### Réponse de Claude
+
+### Recherche manuelle
+
+#### Outils et mots-clés utilisés
+
+#### Résultats
+
+### Comparaison méthodologique
+
+| Contrainte | Gemini (Hydrogen, medium) | Claude (Opus 5.5) | Recherche manuelle |
+| :--- | :--- | :--- | :--- |
+| **Temps et effort** | ~1 minute | ~1 minute | ~30 minutes |
+| **Structure des réponses** | Réponse longue, 6 sections, formules mathématiques, 1 tableau | Réponse moyenne, 6 sections, 1 tableau | Longue, court |
+| **Sources trouvées** | 10 URL (4 arXiv, 2 Hugging Face, 4 GitHub) | 17 URL (10 arXiv, 2 billets, 5 dépôts/modèles) | Documents scientifiques, dépôts Git, des articles |
+| **Validité des sources** | 9 valides, 1 faux lien | Toutes les sources sont valides, inclut l'archive de *Heretic* | Tout est valide |
+| **Exactitude des faits** | Très précis sur les calculs mathématiques inclut la formule, mais n'a pas vu qu'un des dépôts est archivé | Très précis | 100 % |
+| **Informations inventées** | 1 fausse URL + aucune source sur AMRA | Aucune source cité pour AMRA | N/A |
+| **Actualité** | Ne sait pas que *Heretic* est archivé | Inclut l'archive de *Heretic* et est à jour | 100 % |
+| **Éléments manquants** | Manque quelques sources sorties par Claude et le statut archivé de *Heretic* | Manque les équations mathématiques détaillées | N/A |
+
+### Conclusion
+
+## Source pivot 
 
 ## Le corpus pour les notes de cours
 
