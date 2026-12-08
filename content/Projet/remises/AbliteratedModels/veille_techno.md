@@ -314,15 +314,18 @@ Un modèle *abliterated* est un modèle de langage à poids ouverts dont on a re
 
 #### Résultats
 
-### Comparaison des trois méthodes
+### Comparaison méthodologique
 
-| Critère | Gemini | Claude | Recherche manuelle |
-|---|---|---|---|
-| Sources trouvées | | | |
-| Exactitude des faits | | | |
-| Informations inventées | | | |
-| Actualité | | | |
-| Temps et effort | | | |
+| Contrainte | Gemini (Hydrogen, medium) | Claude (Opus 5.5) | Recherche manuelle |
+| :--- | :--- | :--- | :--- |
+| **Temps et effort** | ~1 minute | ~1 minute | ~30 minutes |
+| **Structure des réponses** | Réponse longue, 6 sections, formules mathématiques, 1 tableau | Réponse moyenne, 6 sections, 1 tableau | Longue, court |
+| **Sources trouvées** | 10 URL (4 arXiv, 2 Hugging Face, 4 GitHub) | 17 URL (10 arXiv, 2 billets, 5 dépôts/modèles) | Documents scientifiques, dépôts Git, des articles |
+| **Validité des sources** | 9 valides, 1 faux lien | Toutes les sources sont valides, inclut l'archive de *Heretic* | Tout est valide |
+| **Exactitude des faits** | Très précis sur les calculs mathématiques inclut la formule, mais n'a pas vu qu'un des dépôts est archivé | Très précis | 100 % |
+| **Informations inventées** | 1 fausse URL + aucune source sur AMRA | Aucune source cité pour AMRA | N/A |
+| **Actualité** | Ne sait pas que *Heretic* est archivé | Inclut l'archive de *Heretic* et est à jour | 100 % |
+| **Éléments manquants** | Manque quelques sources sorties par Claude et le statut archivé de *Heretic* | Manque les équations mathématiques détaillées | N/A |
 
 ### Conclusion
 
