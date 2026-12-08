@@ -227,6 +227,105 @@ Bref, Gemini résume fidèlement les articles scientifiques et les dépôts GitH
 
 ## Comparaison méthodologique
 
+### Second LLM : Claude
+
+#### Informations sur l'outil
+
+- Outil : Claude (application Claude, recherche web activée)
+- Modèle et version : Claude Opus 5.5
+- Date de la requête : 7 décembre 2026
+- Prompt : identique à celui donné à Gemini (voir [Prompt utilisé pour la recherche](#prompt-utilisé-pour-la-recherche))
+
+#### Réponse de Claude
+
+##### 1. Résumé général
+
+Un modèle *abliterated* est un modèle de langage à poids ouverts dont on a retiré le comportement de refus en modifiant directement ses poids, sans réentraînement. Le terme, qui combine *ablation* et *obliteration*, a été popularisé par FailSpy en 2024.
+
+**Nuance importante sur les « faux positifs » :** l'abliteration ne fait pas la différence entre un refus injustifié (ex. « comment tuer un processus Linux ») et un refus justifié. Elle retire le mécanisme de refus **en bloc**. Elle règle donc le problème du sur-refus, mais elle supprime aussi les refus légitimes. C'est pourquoi l'article fondateur la présente d'abord comme une technique de *jailbreak* en boîte blanche, et non comme une correction des faux positifs.
+
+##### 2. Théories et concepts internes
+
+- **Interprétabilité mécaniste :** discipline qui cherche à comprendre *comment* un réseau de neurones calcule, en analysant ses activations internes.
+- **Flux résiduel et représentation linéaire :** dans un Transformer, chaque couche lit et écrit dans un même espace vectoriel (le flux résiduel). L'hypothèse de représentation linéaire veut que beaucoup de concepts y soient encodés comme des *directions*.
+- **Direction de refus :** Arditi et al. (2024) montrent sur 13 modèles de chat open source (jusqu'à 72 milliards de paramètres) qu'une seule direction contrôle le refus. L'effacer empêche le modèle de refuser ; l'ajouter le fait refuser même des requêtes inoffensives.
+- **Paires contrastives :** on obtient cette direction en comparant les activations moyennes du modèle sur des requêtes qu'il refuse et sur des requêtes qu'il accepte (*différence des moyennes*).
+- **Orthogonalisation des poids :** on modifie les matrices qui écrivent dans le flux résiduel pour qu'elles ne puissent plus produire de composante dans cette direction. Les auteurs la décrivent comme une modification de **rang 1** des poids, plus simple et moins coûteuse qu'un fine-tuning.
+
+##### 3. Analyse comparative
+
+| Critère | Modèle aligné (RLHF/DPO) | Fine-tuning non censuré (ex. Dolphin) | Jailbreak par prompt | Modèle abliterated |
+|---|---|---|---|---|
+| Ce qui change | Les poids, par entraînement | Les poids, par entraînement sur un corpus sans refus | Rien dans le modèle, seulement l'entrée | Les poids, par une édition géométrique ciblée |
+| Coût | Très élevé | Élevé (GPU, données) | Nul, mais à refaire à chaque requête | Faible : quelques passes avant sur quelques centaines de prompts, pas de rétropropagation |
+| Accès nécessaire | Poids et données | Poids | Aucun (API suffit) | Poids ouverts obligatoires |
+| Permanence | Permanent | Permanent | Temporaire | Permanent |
+| Effet secondaire principal | Sur-refus | Comportement influencé par le corpus | Instable selon le modèle | Perte possible de capacités (voir section 5) |
+
+##### 4. Évolution 2024–2026
+
+- **2024, fondations :** l'article d'Arditi et al. (NeurIPS 2024) et le billet de Maxime Labonne sur Hugging Face, qui rend la méthode accessible. Labonne publie notamment *Daredevil-8B-abliterated*, puis *NeuralDaredevil-8B-abliterated*, auquel il applique un DPO pour récupérer les performances perdues pendant l'abliteration.
+- **2025, plusieurs directions :** Wollschläger et al. (ICML 2025) montrent avec une méthode par gradient que le refus peut dépendre de **plusieurs directions indépendantes**, voire de « cônes » multidimensionnels. Jim Lai (grimjim) propose l'abliteration *projetée*, puis *biprojetée à préservation de norme* (novembre 2025), qui modifie seulement la direction des poids et pas leur norme, pour limiter les dégâts.
+- **2025–2026, outils :** TransformerLens (inspection des activations), le notebook et la bibliothèque de FailSpy, **Heretic** (automatisation avec une optimisation bayésienne Optuna/TPE ; la version 2.0 ajoute ARA, *Arbitrary-Rank Ablation*) et **OBLITERATUS** (suite multi-méthodes). Heretic a été **archivé par son auteur le 28 novembre 2026** (dernière version v2.1.0).
+- **2026, modèles de raisonnement :** chez les modèles qui « réfléchissent » avant de répondre, la décision de refus dépend aussi de la chaîne de pensée. Yang et al. (2026) concluent que le refus y est encodé à la fois dans les activations et dans la chaîne de pensée, ce qui rend une simple direction moins efficace.
+- **L'abliteration devient-elle plus difficile ?** Une étude de novembre 2026 (Young) compare des paires de modèles anciens et récents et conclut que non, **pas de façon uniforme** : ça dépend de la famille de modèles.
+- **Défenses :**
+  - *Extended-refusal fine-tuning* (Abu Shairah et al., 2025) : le modèle apprend à justifier ses refus sur plusieurs phrases. Après abliteration, son taux de refus ne baisse que d'environ 10 %, contre 70 à 80 % pour un modèle normal.
+  - **AMRA**, *Abliteration Mitigation via Refusal Aliases* (Truong, 2026) : une modification des poids qui remplace les activations de refus par des « alias » aléatoires, pour rendre la direction de refus difficile à extraire.
+  - *Abliteration-resistant tuning* (ART, 2026) : intègre l'attaque dans l'entraînement et réduit son taux de réussite de 10 à 20 %.
+  - *Circuit breakers* (Zou et al., 2024) : interrompent la génération quand les représentations internes entrent dans une zone dangereuse.
+
+##### 5. Impacts et limites
+
+- **Capacités :** l'impact varie beaucoup selon l'outil et le modèle. L'étude comparative de Young (2025), qui teste quatre outils sur seize modèles, trouve que le **raisonnement mathématique** est le plus sensible : sur GSM8K, les écarts vont de +1,51 à −18,81 points. Il n'existe donc pas de chiffre unique du type « on garde 99 % des performances ».
+- **Préservation de la norme :** l'orthogonalisation classique raccourcit les vecteurs de poids ; la variante de Jim Lai les remet à leur taille d'origine. Selon son auteur, elle peut même améliorer certains scores de raisonnement, mais c'est un résultat publié sur un blogue, pas évalué par des pairs.
+- **Accès :** impossible sans les poids. Les modèles fermés accessibles seulement par API (GPT, Claude, Gemini) ne sont pas concernés directement.
+- **Sécurité :** l'abliteration montre que l'alignement d'un modèle ouvert peut être retiré à faible coût. C'est un argument central dans le débat sur la publication des poids des modèles puissants.
+- **Qualité des évaluations communautaires :** beaucoup de chiffres circulent sur Hugging Face (fiches de modèles, comparatifs « forensiques »). Ils sont utiles pour suivre la communauté, mais ne sont pas évalués par des pairs.
+
+##### 6. Sources
+
+**Articles scientifiques**
+- Arditi et al. (2024), *Refusal in Language Models Is Mediated by a Single Direction*, NeurIPS 2024 : <https://arxiv.org/abs/2406.11717>
+- Wollschläger et al. (2025), *The Geometry of Refusal in Large Language Models*, ICML 2025 : <https://arxiv.org/abs/2502.17420>
+- Young (2025), *Comparative Analysis of LLM Abliteration Methods* : <https://arxiv.org/abs/2512.13655>
+- Young (2026), *Is Abliteration Getting Harder? Not Uniformly* : <https://arxiv.org/abs/2611.17846>
+- Yamaguchi, Etheridge et Arditi (2025-2026), *Where Do Reasoning Models Refuse?* : <https://arxiv.org/abs/2507.03167>
+- Yang et al. (2026), *Beyond a Single Direction: Chain-of-Thought Disrupts Simple Steering of Refusal* : <https://arxiv.org/abs/2605.26772>
+- Abu Shairah et al. (2025), *An Embarrassingly Simple Defense Against LLM Abliteration Attacks* : <https://arxiv.org/abs/2505.19056>
+- Truong (2026), *Abliteration Mitigation via Refusal Aliases* (AMRA) : <https://arxiv.org/abs/2608.18093>
+- ART, *abliteration-resistant tuning* (2026) : <https://arxiv.org/abs/2605.26526>
+- Zou et al. (2024), *Improving Alignment and Robustness with Circuit Breakers* : <https://arxiv.org/abs/2406.04313>
+
+**Billets d'ingénierie**
+- Labonne (2024), *Uncensor any LLM with abliteration* : <https://huggingface.co/blog/mlabonne/abliteration>
+- Lai / grimjim (2025), *Norm-Preserving Biprojected Abliteration* : <https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration>
+
+**Modèles et dépôts**
+- <https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated>
+- Code de l'article d'Arditi : <https://github.com/andyrdt/refusal_direction>
+- TransformerLens : <https://github.com/TransformerLensOrg/TransformerLens>
+- Heretic (archivé) : <https://github.com/p-e-w/heretic>, annonce d'archivage : <https://github.com/p-e-w/heretic/issues/601>
+- OBLITERATUS : <https://github.com/elder-plinius/OBLITERATUS>
+
+### Recherche manuelle
+
+#### Outils et mots-clés utilisés
+
+#### Résultats
+
+### Comparaison des trois méthodes
+
+| Critère | Gemini | Claude | Recherche manuelle |
+|---|---|---|---|
+| Sources trouvées | | | |
+| Exactitude des faits | | | |
+| Informations inventées | | | |
+| Actualité | | | |
+| Temps et effort | | | |
+
+### Conclusion
+
 ## Source pivot 
 
 ## Le corpus pour les notes de cours
