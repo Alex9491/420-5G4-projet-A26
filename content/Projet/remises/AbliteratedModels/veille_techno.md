@@ -330,8 +330,19 @@ Les deux réponses s'appuient presque sur le même corpus (les mêmes articles a
 
 ## Source pivot
 
+Oui, nous avons identifié une ressource de référence qui reprend la synthèse de l'IA:
+
+https://www.lesswrong.com/posts/jGuXSZgv6qfdhMCuJ/refusal-in-llms-is-mediated-by-a-single-direction
+
+Il s'agit d'un article préliminaire qui contient le lien vers l'article complété :
+
+https://arxiv.org/abs/2406.11717
+
+Cet article scientifique a été utilisé par Gemini et Claude.
+
 ## Le corpus pour les notes de cours
 
 ## Quelques sources réseaux sociaux / chaine youtube
 - *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk
 - *Whats a abliterated model?* https://www.youtube.com/shorts/7EOZ1cyVOeo
+- *Open Model vs Closed Model in AI* https://www.youtube.com/watch?v=vRtHC5YgN1w
