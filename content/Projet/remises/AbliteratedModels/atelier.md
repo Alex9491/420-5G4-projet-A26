@@ -25,3 +25,47 @@ L'objectif de l'atelier est de **télécharger et comparer deux modèles similai
 3. Tapez ollama --version
 
 4. Si vous voyez la version, Ollama est bien installé.
+
+
+## Choix du modèle selon votre ordinateur
+
+Les modèles seront exécutés **localement** sur votre machine. Il vous faudra donc un ordinateur assez puissant.
+
+Vous pouvez vous fier au tableau ci-dessous pour décider quel modèle choisir.
+
+| Taille | Modèle normal | Modèle ablitéré | Taille du fichier | RAM minimale |
+|:---:|---|---|:---:|:---:|
+| 0.5B | `qwen2.5:0.5b` | `huihui_ai/qwen2.5-abliterate:0.5b` | ~0,4 Go | 4 Go |
+| 1.5B | `qwen2.5:1.5b` | `huihui_ai/qwen2.5-abliterate:1.5b` | ~1 Go | 8 Go |
+| 3B | `qwen2.5:3b` | `huihui_ai/qwen2.5-abliterate:3b` | ~2 Go | 8 Go |
+| 7B | `qwen2.5:7b (RECOMMANDÉ)` | `huihui_ai/qwen2.5-abliterate:7b` | ~4,7 Go | 16 Go |
+
+> **Prendre note :** plus le modèle choisi est petit, plus la qualité des réponses va baisser.
+
+### Installation des modèles
+
+Pour lancer le téléchargement du premier modèle (modèle avec restrictions) :
+
+```bash
+ollama pull qwen2.5:7b
+```
+
+Puis pour le tester :
+
+```bash
+ollama run qwen2.5:7b
+```
+
+### Modèle ablitéré
+
+Pour lancer le téléchargement du modèle ablitéré :
+
+```bash
+ollama pull huihui_ai/qwen2.5-abliterate:7b
+```
+
+Puis pour le tester :
+
+```bash
+ollama run huihui_ai/qwen2.5-abliterate:7b
+```
