@@ -341,6 +341,8 @@ https://arxiv.org/abs/2406.11717
 Cet article scientifique a été utilisé par Gemini et Claude.
 
 ## Le corpus pour les notes de cours
+- *Qu’est-ce qu’un LLM?* https://www.ibm.com/fr-fr/think/topics/large-language-models
+- *Qu’est ce qu’un réseau de neurones ?* https://www.data-bird.co/blog/reseaux-de-neurones?_utmw=1
 
 ## Quelques sources réseaux sociaux / chaine youtube
 - *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk
