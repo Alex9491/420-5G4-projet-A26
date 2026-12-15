@@ -164,36 +164,42 @@ Non, aucune page web unique ne regroupe toutes ces informations, car elles sont 
 
 En regardant les sources qu'a trouvées Gemini 4 Neon (mode High), on voit qu'il cite 12 articles scientifiques sur arXiv :
 
-- Lien : <https://arxiv.org/abs/2406.11717>
-- Lien : <https://arxiv.org/abs/2406.04313>
-- Lien : <https://arxiv.org/abs/2502.17420>
-- Lien : <https://arxiv.org/abs/2505.19056>
-- Lien : <https://arxiv.org/abs/2507.03167>
-- Lien : <https://arxiv.org/abs/2512.13655>
-- Lien : <https://arxiv.org/abs/2605.26526>
-- Lien : <https://arxiv.org/abs/2605.26772>
-- Lien : <https://arxiv.org/abs/2607.05842>
-- Lien : <https://arxiv.org/abs/2607.17427>
-- Lien : <https://arxiv.org/abs/2608.18093>
-- Lien : <https://arxiv.org/abs/2611.17846>
+{{% expand title="Voir les 12 liens arXiv" %}}
+1. Lien : <https://arxiv.org/abs/2406.11717>
+2. Lien : <https://arxiv.org/abs/2406.04313>
+3. Lien : <https://arxiv.org/abs/2502.17420>
+4. Lien : <https://arxiv.org/abs/2505.19056>
+5. Lien : <https://arxiv.org/abs/2507.03167>
+6. Lien : <https://arxiv.org/abs/2512.13655>
+7. Lien : <https://arxiv.org/abs/2605.26526>
+8. Lien : <https://arxiv.org/abs/2605.26772>
+9. Lien : <https://arxiv.org/abs/2607.05842>
+10. Lien : <https://arxiv.org/abs/2607.17427>
+11. Lien : <https://arxiv.org/abs/2608.18093>
+12. Lien : <https://arxiv.org/abs/2611.17846>
+{{% /expand %}}
 
 Ces 12 liens fonctionnent et ces sources sont fiables. Gemini a utilisé le document scientifique <https://arxiv.org/abs/2406.11717> pour la formule mathématique abordée sous le sous-titre « Étape 2 : Repérer la « direction du refus » par comparaison » (la formule scientifique se trouve à la page 4, section 2.3 du document). Toutefois, il ne précise pas que plusieurs articles de 2025–2026 sont encore des prépublications et simplifie légèrement les nuances sur AMRA (`2608.18093`) et ART (`2605.26526`).
 
 Il a aussi trouvé 3 ressources sur Hugging Face :
 
-- Lien : <https://huggingface.co/blog/mlabonne/abliteration>
-- Lien : <https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration>
-- Lien : <https://huggingface.co/mlabonne/NeuralDaredevil-8B-abliterated>
+{{% expand title="Voir les 3 liens Hugging Face" %}}
+1. Lien : <https://huggingface.co/blog/mlabonne/abliteration>
+2. Lien : <https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration>
+3. Lien : <https://huggingface.org/mlabonne/NeuralDaredevil-8B-abliterated>
+{{% /expand %}}
 
 Les trois liens fonctionnent et correspondent bien à leur description, mais les deux billets de blogue restent des sources communautaires non évaluées par les pairs.
 
 Finalement, il a retrouvé 5 dépôts GitHub open-source :
 
-- Lien : <https://github.com/andyrdt/refusal_direction>
-- Lien : <https://github.com/TransformerLensOrg/TransformerLens>
-- Lien : <https://github.com/FailSpy/abliterator>
-- Lien : <https://github.com/p-e-w/heretic>
-- Lien : <https://github.com/elder-plinius/OBLITERATUS>
+{{% expand title="Voir les 5 liens GitHub" %}}
+1. Lien : <https://github.com/andyrdt/refusal_direction>
+2. Lien : <https://github.com/TransformerLensOrg/TransformerLens>
+3. Lien : <https://github.com/FailSpy/abliterator>
+4. Lien : <https://github.com/p-e-w/heretic>
+5. Lien : <https://github.com/elder-plinius/OBLITERATUS>
+{{% /expand %}}
 
 Ces 5 liens fonctionnent et leurs descriptions sont exactes. Grâce à la recherche web, Gemini est aussi à jour en mentionnant que *Heretic* a été archivé le 28 novembre 2026.
 
@@ -335,3 +341,10 @@ Cet article scientifique a été utilisé par Gemini et Claude.
 - *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk
 - *Whats a abliterated model?* https://www.youtube.com/shorts/7EOZ1cyVOeo
 - *Open Model vs Closed Model in AI* https://www.youtube.com/watch?v=vRtHC5YgN1w
+
+## Synthèse
+
+Cette veille technologique nous a permis de mieux comprendre, en tant qu'équipe, les aspects théoriques, techniques et pédagogiques sur les modèles ablitérés et les modèles normaux. Les ressources consultées(articles, vidéos et documents scientifiques) nous ont fait explorer un domaine vraiment intéressant et nous ont fait découvrir des concepts de base jusqu'à des calculs mathématiques complexes.
+
+Ce domaine évolue très rapidement et c'est un sujet intéressant à aborder. Bref, la veille technologique nous a fourni beaucoup d'informations qui seront très pertinentes pour la rédaction et pour nous guider à faire l'atelier et les notes de cours.
+ 
