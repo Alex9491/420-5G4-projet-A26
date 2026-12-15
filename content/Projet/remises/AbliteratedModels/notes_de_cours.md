@@ -21,6 +21,8 @@ Pour traiter tout ce langage, un LLM repose sur des réseaux de neurones artific
 
 ## Qu'est ce que l'ablitération?
 
+L'abliteration est une technique qui permet d'enlever la censure d'un LLM. Elle effectue une modification qui retire la capacité d'un modèle à refuser selon ses mesures de sécurité prédéterminées, mais ce changement a un impact sur les réponses qu'il donne. Les réponses deviennent légèrement moins bonnes en enlevant la direction que le LLM doit suivre, et le LLM répond toujours aux questions sans être capable de refuser les requêtes. Cela apporte parfois des hallucinations dans les réponses des modèles ablitérés.
+
 ### Différentes méthodes d'ablitération
 
 ### Ablitération vs fine-tuning vs jailbreak
