@@ -5,6 +5,12 @@ weight = 2
 
 ## 1. Introduction
 
+Les LLM progressent à une vitesse folle. Il y a moin d'un an, les meilleurs modèles arrivaient difficilement à écrire du code qui compile. Aujourd'hui, on peut générer une base de code complète avec une IA agentique et obtenir un résultat tout à fait correct. Comme ces modèles sont devenus très puissants, leurs créateurs ont mis en place des garde-fous pour éviter qu'ils soient utilisés à des raisons malveillantes. Mais ces garde-fous servent aussi à bloquer l'accès à certains sujets précis que l'on ne veut pas laisser au grand public (comme Claude qui limite certaines recherches sur l'IA).
+
+Pour ces raisons, des chercheurs ont trouvé des moyens de modifier les modèles à poids ouverts (*open-weight*) afin de contourner leur processus de décision : c'est ce qu'on appelle l'**ablitération**.
+
+> [!note]
+> Certains gouvernements, comme celui des États-Unis, adoptent aussi des lois pour restreindre les modèles à poids ouverts afin d'empêcher l'accès à des modèles gratuits, *open source* et ablitérés.
 
 ## 2. Qu'est ce qu'un LLM?
 
