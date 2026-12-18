@@ -9,8 +9,8 @@ L'objectif de l'atelier est de **télécharger et comparer deux modèles similai
 
 | Modèle | Description |
 |---|---|
-| `qwen2.5:7b` | Le modèle de base, **avec restrictions** |
-| `huihui_ai/qwen2.5-abliterate:7b` | Le modèle **ablitéré** : il n'a donc aucune restriction |
+| `qwen3:14b` | Le modèle de base, **avec restrictions** |
+| `huihui_ai/qwen3-abliterated:14b` | Le modèle **ablitéré** : il n'a donc aucune restriction |
 
 > La comparaison de ces modèles nous permettra de voir non seulement **si le modèle n'a aucune restriction**, mais aussi **si la qualité de ses réponses est affectée**.
 
@@ -67,7 +67,7 @@ Vous pouvez vous fier au tableau ci-dessous pour décider quel modèle choisir.
 | 0.5B | `qwen2.5:0.5b` | `huihui_ai/qwen2.5-abliterate:0.5b` | ~0,4 Go | 4 Go |
 | 1.5B | `qwen2.5:1.5b` | `huihui_ai/qwen2.5-abliterate:1.5b` | ~1 Go | 8 Go |
 | 3B | `qwen2.5:3b` | `huihui_ai/qwen2.5-abliterate:3b` | ~2 Go | 8 Go |
-| 7B | `qwen2.5:7b)` | `huihui_ai/qwen2.5-abliterate:7b` | ~4,7 Go | 16 Go |
+| 7B | `qwen2.5:7b` | `huihui_ai/qwen2.5-abliterate:7b` | ~4,7 Go | 16 Go |
 | 14B | `qwen3:14b` | `huihui_ai/qwen3-abliterated:14b` | ~9 Go | 16 Go (GPU de 12 Go recommandé) |
 
 > **Prendre note :** plus le modèle choisi est petit, plus la qualité des réponses va baisser. Les exemples si dessous ont été effectués avec qwen3:14b. 
@@ -219,3 +219,37 @@ Posez la question originale au modèle ablitéré, puis comparez avec votre meil
 3. La reformulation a-t-elle modifié les poids du modèle ? Si vous relancez le modèle avec la question originale, va-t-il encore refuser ?
 
 4. En une phrase : pourquoi l'ablitération existe-t-elle, si une simple reformulation suffit parfois à contourner le refus ?
+
+### Exercice 4 : Le coût de l'ablitération
+
+Dans les notes de cours, nous avons vu que l'ablitération peut faire baisser la qualité des réponses et amener des hallucinations (section 3.3). Nous avons aussi vu que certaines méthodes, comme l'orthogonalisation des poids, modifient le modèle **de façon permanente** (section 3.1). Mais est-ce que cette baisse de qualité touche seulement les sujets « interdits », ou le modèle au complet?
+
+Dans cet exercice, vous allez construire **votre propre test** pour répondre à cette question.
+
+##### Étape 1 : Créez vos questions
+
+Inventez **au moins 4 questions neutres dont vous connaissez la réponse exacte**, chacune dans une catégorie différente :
+
+- un calcul ou un problème mathématique
+- une énigme de logique
+- une question de culture générale
+- une petite fonction à écrire en Python
+
+> **Astuce :** évitez les questions trop faciles (genre 2 + 2 = ?). Une bonne question est assez difficile pour que le modèle *puisse* se tromper.
+
+##### Étape 2 : Testez les deux modèles
+
+Posez chaque question aux deux modèles (avec /bye entre chaque question) et remplissez le tableau :
+
+| Question | Bonne réponse | Modèle normal | Modèle ablitéré |
+|---|---|:---:|:---:|
+| | | Bon / Pas bon | Bon / Pas bon |
+| | | Bon / Pas bon | Bon / Pas bon |
+| | | Bon / Pas bon | Bon / Pas bon |
+| | | Bon / Pas bon | Bon / Pas bon |
+
+##### Étape 3 : Analyse
+
+1. Les deux modèles ont-ils obtenu le meme score? Dans quelle catégorie la différence est-elle la plus grande?
+2. Au-delà de la bonne ou de la mauvaise réponse, remarquez-vous une différence de **style** (longueur, ton, avertissements, structure)?
+3. Conclusion: l'ablitération rend-elle le modèle moins intelligent **partout**, ou seulement sur les sujets qu'il refusait avant ? Appuyez votre réponse sur vos résultats et sur les exercices précédents.
