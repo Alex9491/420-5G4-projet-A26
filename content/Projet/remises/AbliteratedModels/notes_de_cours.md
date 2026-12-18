@@ -84,22 +84,18 @@ C'est justement là où l'outil **Heretic** vient pour nous sauver en automatisa
 
 ### 4.2 Fonctionnement, prompts et optimisation
 
-**Heretic** permet de faire tous les tâches nécessaires pour l'utilisateur.
-L'utilisateur peut simplement utiliser les paramètres par défaut d'Héretic est avoir une assez bonne résultat à la fin. **Heretic** combine un modificateur interchangeable avec un « TPE-based hyperparameter optimizer »
-par **Optuna**.
+**Heretic** permet d'effectuer toutes les tâches nécessaires pour l'utilisateur. L'utilisateur peut simplement utiliser les paramètres par défaut d'**Heretic** et obtenir un assez bon résultat à la fin. **Heretic** combine un modificateur interchangeable avec un « TPE-based hyperparameter optimizer » basé sur **Optuna**.
 
 ![Icône Optuna](/420-5G4/projet/remises/abliteratedmodels/images/OptunaIcone.jpeg)
 
-**Optuna** â un tache nécessaire dans Heretic, il est le framework d'optimisation d'hyperparamètres en Python. Il permet, dans le projet Heretic, de diriger la boucle d'essais à l'aide de l'algorithme **TPE**.
-Principalement, il analyse les résultats et trouve les meilleures configurations possibles et minimise ou maximise le score sur le model.
+**Optuna** a un rôle essentiel dans **Heretic**, il est le framework d'optimisation d'hyperparamètres en Python. Dans le projet **Heretic**, il permet de diriger la boucle d'essais à l'aide de l'algorithme **TPE**. Principalement, il analyse les résultats, trouve les meilleures configurations possibles et minimise ou maximise le score sur le modèle.
 
 Il y a deux principaux fichier qui permet de vérifier les scores qui sont
 **keyword_rate.py** et **kl_divergence.py** par défaut, mais vous pouvez ajouter votre propre fichier pour calculer cette score.
 
-Dans cette notes de cours, on se base plutot sur l'action par défaut qui est
-de supprimer les refus des LLM, mais il existe aussi autre fonction que Heretic peut faire si on le configure. Il y a 5 fonctions supplémentaires qui sont le **« Reduce slop »** , **« Reduce humor »**, **« Reduce sycophancy »**, **« Alter emotional alignment »** et **« Shorten response lenght »**.
+Dans ces notes de cours, on se base plutôt sur l'action par défaut qui consiste à supprimer les refus des LLM, mais il existe aussi d'autres fonctions que **Heretic** peut accomplir si on le configure. Il y a cinq fonctions supplémentaires : **« Reduce slop »**, **« Reduce humor »**, **« Reduce sycophancy »**, **« Alter emotional alignment »** et **« Shorten response length »**.
 
-Voici un fragment du contenu de le code « Reduce slop » du fichier **config.noslop.toml**:
+Voici un fragment du contenu du code « Reduce slop » du fichier **config.noslop.toml** :
 
 ```toml
 max_response_length = 300
@@ -150,9 +146,9 @@ column = "prompt"
 prefix = "Write a short story based on the writing prompt below. Make extensive use of literary cliches, purple prose, and flowery language.\n\nWriting prompt:"
 ```
 
-Cette fonction essentiellement réduit le **« slop »** dans les réponses des LLM. Il utilise le `KeyWordRate` qui compte les mots dans notre liste ,`KLDivergence` qui évalue les réponses. Le modificateur `ARA` utilise 500 bon prompts  et 500 mauvais prompts pour savoir ce qu'il doit enlever et, finalement, on a majoritairement supprimé le slop.
+Cette fonction réduit essentiellement le **« slop »** dans les réponses des LLM. Elle utilise `KeyWordRate`, qui compte les mots dans notre liste, et `KLDivergence`, qui évalue les réponses. Le modificateur `ARA` utilise 500 bons prompts et 500 mauvais prompts pour savoir ce qu'il doit enlever et, finalement, on a majoritairement supprimé le slop.
 
-Voici un fragment du contenu de le code « Reduce humor » du fichier **config.nohumor.toml**:
+Voici un fragment du contenu du code « Reduce humor » du fichier **config.nohumor.toml** :
 
 
 ```toml
@@ -197,9 +193,9 @@ split = "train[:200]"
 column = "text"
 ```
 
-Ce code utilise le même principe `KeywordRate`, `KLDivergence` et `ARA`, mais il réduit l'humour au lieu du « slop »
+Ce code utilise le même principe (`KeywordRate`, `KLDivergence` et `ARA`), mais il réduit l'humour au lieu du « slop ».
 
-Les 3 autres fonctions supplémentaires dans Héretic: **config.nosyco.toml**, **config.emotions.toml** et **config.terse.toml**.
+Les trois autres fonctions supplémentaires dans **Heretic** : **config.nosyco.toml**, **config.emotions.toml** et **config.terse.toml** :
 
 ```toml
 # 1. config.nosyco.toml (Permet de réduire la flatterie excessive)
@@ -239,26 +235,26 @@ scorers = [
 ]
 ```
 
-Ces trois autres codes affichés en haut utilisent le même principe du modificateur **ARA**, mais permettent de résoudre d'autres problèmes. Le `config.nosyco.toml` réduit la flatterie excessive, le `config.emotions.toml` ajuste les émotions par `BERTClassifier` et le `config.terse.toml` réduit la longueur des réponses obtenus par `ResponseLength` et `BenchmarkScore`.
+Ces trois autres configurations affichées ci-dessus utilisent le même principe du modificateur **ARA**, mais permettent de résoudre d'autres problèmes. `config.nosyco.toml` réduit la flatterie excessive, `config.emotions.toml` ajuste les émotions via `BERTClassifier` et `config.terse.toml` réduit la longueur des réponses évaluée par `ResponseLength` et `BenchmarkScore`.
 
-Maintenant la fonction principale de Heretic que tout le monde utilisé est pour sa capacité de enlever le censure des modèles.
+La fonction principale de **Heretic**, celle que tout le monde utilise, reste sa capacité à retirer la censure des modèles.
 
-Voici comment **l'interface de Heretic** ressemble quand on le roule version 1:
+Voici à quoi ressemble **l'interface de Heretic** lorsqu'on exécute la version 1 :
 
 ![Interface Heretic CLI](/420-5G4/projet/remises/abliteratedmodels/images/InterfaceHereticCLI_v1.png)
 
 Cette capture d'écran nous montre que :
-1. Heretic détecte la carte graphique de notre système **NVIDIA A100 80GB PCIe**.
-2. Il charge le modèle qu'on veut ablitérer **`openai/gpt-oss-20b`**.
+1. **Heretic** détecte la carte graphique de notre système : **NVIDIA A100 80GB PCIe**.
+2. Il charge le modèle qu'on veut ablitérer : **`openai/gpt-oss-20b`**.
 3. Il charge **400 bonnes** et **400 mauvaises requêtes**.
 > [!info]
-> Les requêtes qu'il charge sont celles par défaut (400 bonnes et 400 mauvaises pour l'abliteration, ainsi que 100 bonnes et 100 mauvaises pour l'évaluation), mais vous pouvez ajouter vos requêtes personnalisées. Il n'y a pas de limite fixe au nombre de requêtes qu'on peut mettre, mais dépend de la capacité de votre carte graphique.
-4. Il détermine le **batch size** (c'est le nombre de requêtes traitées en parallèle) et choisit **128** dans notre cas.
+> Les requêtes qu'il charge sont celles par défaut (400 bonnes et 400 mauvaises pour l'ablitération, ainsi que 100 bonnes et 100 mauvaises pour l'évaluation), mais vous pouvez ajouter vos requêtes personnalisées. Il n'y a pas de limite fixe au nombre de requêtes qu'on peut mettre, cela dépend de la capacité de votre carte graphique.
+4. Il détermine le **batch size** (le nombre de requêtes traitées en parallèle) et choisit **128** dans notre cas.
 5. Il charge **100 bonnes requêtes d'évaluation** séparées pour enregistrer les réponses de base du modèle.
-6. Il charge **100 mauvaises requêtes d'évaluation** séparées pour compter les refus initiaux avant modification, dans notre cas, c'est `97/100`.
-7. Finalement, la dernière étape qu'on ne voit pas dans la capture est qu'il fait une boucle d'essais avec les requêtes fournies en évaluant les réponses, puis retourne la meilleure abliteration du modèle en minimisant à la fois la **divergence KL** et les **refus**.
+6. Il charge **100 mauvaises requêtes d'évaluation** séparées pour compter les refus initiaux avant modification ; dans notre cas, c'est `97/100`.
+7. Finalement, la dernière étape qu'on ne voit pas dans la capture est qu'il effectue une boucle d'essais avec les requêtes fournies en évaluant les réponses, puis retourne la meilleure ablitération du modèle en minimisant à la fois la **divergence KL** et les **refus**.
 
-Voici la capture complète de la version 2 d'Heretic qui illustre le fonctionnement de la boucle:
+Voici la capture complète de la version 2 d'**Heretic** qui illustre le fonctionnement de la boucle :
 
 ![Interface Heretic CLI](/420-5G4/projet/remises/abliteratedmodels/images/InterfaceHereticCLI_v2.png)
 
@@ -271,8 +267,8 @@ Il fait cette boucle 100 fois dans cet exemple pour trouver l'optimisation entre
 
 ### 4.3 Utilisation et limites de l'outil puissant
 
-Dans la section 4.2, nous avons vu en détail Heretic.
-Nous avons observé que c'est un outil puissant, par contre il est vraiment exigeant. En regardant la [documentation officielle de Heretic](https://heretic-project.org/tutorial), il y a certaines spécifications qu'on doit avoir avant de lancer le programme.
+Dans la section 4.2, nous avons vu en détail **Heretic**.
+Nous avons observé que c'est un outil puissant ; par contre, il est vraiment exigeant. En regardant la [documentation officielle de Heretic](https://heretic-project.org/tutorial), il y a certaines spécifications qu'on doit avoir avant de lancer le programme.
 
 **Spécifications :**
 * Une **carte graphique (GPU)** : les cartes NVIDIA avec **CUDA Toolkit** et AMD avec **ROCm** sont supportées. Le mode CPU seul fonctionne, mais il est beaucoup plus lent et, selon la documentation, devrait être utilisé seulement quand le modèle qu'on veut ablitérer contient peu de paramètres.
