@@ -43,11 +43,24 @@ Cyber securité
 
 ## 4. Heretic
 
-### 4.1 C'est quoi Heretic?
+### 4.1 Présentation d'Héretic
 
-### 4.2 Exemple et utilisation
+Dans la section précédente, nous avons couvert les notions sur l'abliteration qui permet de retirer le comportement de refus des LLM. Cette tâche était vraiment exigeante, car on devait nous-mêmes faire des essais manuellement pour trouver les bonnes couches, la direction de refus et bien ajuster les poids du modèle pour avoir un résultat satisfaisant.
 
-### 4.3 (Inclure effets et limites???)
+C'est justement cela ou l'outil Heretic vient pour nous sauver en automatisant cette tâche. Heretic est un outil puissant développer par 
+l'ingénieur logiciel et mathématicien Philipp Emanuel Weidmann. Il a fait
+le deploiement initiale de cette projet open source  sur reddit en novembre 2025: 
+https://www.reddit.com/r/LocalLLaMA/comments/1oymku1/heretic_fully_automatic_censorship_removal_for/ .
+Le projet open source était un succès, il a rapidement devenu «trending»
+dans github pendant un bon bout de temps. C'est un paquet Python (heretic-llm) qui utilise le licence AGPL-3.0, l'outil est utilisé en ligne de commande et adopte PyTorch pour accelerer les operations mathématiques.
+
+
+
+
+
+### 4.2 Fonctionnement, prompts et optimisation
+
+### 4.3 Utilisation et limites de l'outil puissant
 
 ## 5. Boîte à sable
 
