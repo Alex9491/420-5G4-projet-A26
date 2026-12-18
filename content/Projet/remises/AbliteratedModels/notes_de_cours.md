@@ -15,32 +15,9 @@ Un LLM, aussi appelé grand modèle de langage (Large Language Model), est un mo
 > [!info] Rappel du cours
 > Dans le [cours sur les réseaux de neurones](../../../cours/machine_learning/neurone/index.md), on a vu comment un perceptron ajuste ses poids en apprenant de ses erreurs (rétropropagation) et comment la fonction softmax sert à choisir la sortie la plus probable. Avec un LLM, la base reste la même, sauf qu'il faut d'abord trouver un moyen de convertir du texte en nombres.
 
-What differenciates a model?
-
-Parametre
-
 ### 2.1 Comment il decide : l'architecture Transformer
 
 Pour traiter tout ce langage, un LLM repose sur des réseaux de neurones artificiels, souvent organisés selon une architecture Transformer. Contrairement aux neurones biologiques du cerveau, un neurone artificiel est une petite fonction mathématique qui reçoit des valeurs numériques en entrée, effectue un calcul et applique une fonction d'activation pour décider quel signal transmettre à la couche suivante.
-
-{{< mermaid zoom="true" >}}
-flowchart LR
-  P["Prompt utilisateur"] --> T["Tokenisation (IDs de jetons)"]
-  T --> E["Embeddings (vecteurs)"]
-  E --> RS["Flux résiduel"]
-
-  subgraph TR["Blocs Transformer (Couches 1 à N)"]
-    direction TB
-    RS --> ATT["Attention (contexte entre jetons)"]
-    ATT --> RS
-    RS --> MLP["MLP / Couche dense (associations)"]
-    MLP --> RS
-  end
-
-  REF["Direction du refus (Section 3)"] -. "Signal ajouté/lu ici" .-> RS
-  RS --> LOG["Logits + Softmax"]
-  LOG --> OUT["Prochain jeton prédit"]
-{{< /mermaid >}}
 
 {{< transformer_stepper >}}
 
@@ -53,6 +30,16 @@ flowchart LR
 > Un LLM ne va pas vérifier si ce qu'il écrit est vrai dans une base de données, il essaie juste de deviner les mots les plus probables à la suite. Quand on enlève le refus sur un sujet qu'il n'a jamais appris à traiter, comme la question sur la triche dans [l'Exercice 1 de l'atelier](atelier.md#exercice-1--test-de-refus), il n'a rien de fiable sous la main et il finit par inventer n'importe quoi, ce qui a amener la réponse bizarre sur la bague en aluminium et au lithium.
 
 ### 2.2 L'alignement et les refus
+
+- **Pré-entraînement (Base) :** Au tout début, on fait lire des milliards de pages prises sur Internet au modèle pour qu'il apprenne la langue, la grammaire et plein d'infos générales en devinant le mot suivant. À cette etape, il ne sait ni suivre une consigne ni refuser une demande.
+- **SFT (Supervised Fine-Tuning) :** Ensuite, on l'entraîne avec des milliers d'exemples de questions et de réponses écrites par des humains. C'est là qu'il apprend à discuter comme un assistant, à répondre directement à une consigne et à respecter un format de conversation.
+- **Alignement (RLHF / DPO) :** Pour finir, des évaluateurs notent plusieurs réponses du modèle pour lui montrer ce qui est acceptable et ce qu'il faut éviter (avec des méthodes comme le RLHF ou le DPO). C'est cette étape qui lui apprend à garder un bon ton, à suivre certaines valeurs et surtout à refuser les demandes jugées dangereuses, contreverse ou sensibles.
+
+> [!warning] Les limites de l'alignement
+> - **Sur-refus (*over-refusal*) :** Pour être prudent, le modèle bloque parfois des questions tout à fait légitimes juste à cause de certains mots sensibles, par exemple en cybersécurité ou en administration système (comme demander comment « tuer » un processus Linux ou tester la sécurité de son propre serveur).
+> - **Biais imposés à l'entraînement :** L'alignement reflète aussi les règles et les opinions choisies par les créateurs du modèle. On le voit bien dans [l'Exercice 2 de l'atelier](atelier.md#exercice-2--censure-et-biais-politique), où le modèle normal (`qwen2.5:7b`, créé par Alibaba en Chine) suit la position officielle sur Taïwan, alors que la version ablitérée répond tout le contraire.
+
+On pourrait croire que ce réflexe de refus est mélangé partout dans les milliards de poids du modèle et qu'il faudrait tout réentraîner pour l'enlever. Pourtant, des chercheurs ont découvert qu'il passe souvent par une seule direction bien précise dans le flux résiduel, et c'est exactement cette faiblesse que l'ablitération exploite.
 
 ## 3. Qu'est ce que l'ablitération?
 
