@@ -10,7 +10,10 @@ weight = 2
 
 Un LLM, aussi appelé grand modèle de langage (Large Language Model), est un modèle d'apprentissage automatique entraîné sur d'immenses quantités de texte afin d'effectuer des tâches de traitement du langage naturel, en particulier la génération de texte. De nos jours, la plupart des gens les désignent simplement par les termes « intelligence artificielle » ou « intelligence artificielle générative ».
 
-À l'intérieur de ces neurones, le fonctionnement repose essentiellement sur des poids (weights). Chaque donnée qui entre dans un neurone est multipliée par un poids qui détermine son importance relative. C'est précisément en ajustant ces milliards de poids durant l'entraînement que le modèle apprend à reconnaître les motifs du langage et à prédire quels mots ont le plus de chances de suivre dans une phrase.
+À l'intérieur des neurones qui le composent, le fonctionnement repose essentiellement sur des poids (weights). Chaque donnée qui entre dans un neurone est multipliée par un poids qui détermine son importance relative. C'est précisément en ajustant ces milliards de poids durant l'entraînement que le modèle apprend à reconnaître les motifs du langage et à prédire quels mots ont le plus de chances de suivre dans une phrase.
+
+> [!info] Rappel du cours
+> Comme on l'a vu dans le [cours sur les réseaux de neurones](../../../cours/machine_learning/neurone/index.md), un réseau apprend comme un perceptron en corrigeant ses poids à partir de ses erreurs (rétropropagation), puis utilise une fonction softmax pour choisir la réponse la plus probable. Le défi avec un LLM, c'est simplement de réussir à transformer du texte en nombres pour que le modèle puisse faire ces calculs.
 
 What differenciates a model?
 
