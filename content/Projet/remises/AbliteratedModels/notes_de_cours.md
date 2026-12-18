@@ -399,4 +399,6 @@ Voici une liste des erreurs à éviter:
 
 ## 6. Conclusion
 
+Cette introduction montre qu’il est possible d’analyser et d’expérimenter l’ablitération des LLM en combinant des concepts de l’architecture Transformer avec des outils d’automatisation accessibles comme Heretic. Au début, on commence par les principes des modèles qui consistent en l'alignement, les poids et les mécanismes de refus, puis on se tourne vers des outils comme Heretic pour automatiser ce processus et obtenir de meilleurs résultats. Finalement, on isole le tout dans une boîte à sable. Cela offre une bonne compréhension de ce que sont les modèles ablitérés.
+
 ## 7. Sources
