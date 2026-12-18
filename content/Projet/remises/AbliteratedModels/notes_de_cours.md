@@ -47,6 +47,18 @@ L'abliteration est une technique qui permet d'enlever la censure d'un LLM. Elle 
 
 ### 3.1 Différentes méthodes d'ablitération
 
+| Type | Comment c'est fait | Efficacité |
+|---|---|---|
+| Soustraction à l'inférence | On retire la direction du refus pendant la génération, sans modifier les poids. | Temporaire : facile à tester, mais il faut le refaire à chaque requête. |
+| Orthogonalisation des poids (rang 1) | On modifie une seule direction dans les poids pour bloquer le refus pour de bon. | Rapide et permanente, mais fait souvent baisser un peu la qualité des réponses. |
+| Ablitération biprojetée à préservation de norme | On enlève la direction du refus tout en gardant la taille (norme) d'origine des poids. | Préserve mieux la qualité et le raisonnement que la méthode classique. |
+| Ablitération multi-directions (cône) | On retire plusieurs directions de refus en même temps au lieu d'une seule. | Plus efficace sur les modèles récents où le refus ne tient pas sur un seul axe. |
+| Optimisation bayésienne | Un algorithme cherche automatiquement les meilleurs réglages couche par couche. | Très efficace : enlève le refus tout en gardant le modèle proche de l'original. |
+| ARA (*Arbitrary-Rank Ablation*) | On enlève plusieurs composantes à la fois dans les poids au lieu d'une seule (Heretic v2). | Utile quand une seule direction ne suffit pas à retirer tout le refus. |
+
+> [!note] Méthode utilisée par Heretic
+> Heretic combine l'**optimisation bayésienne** (pour trouver automatiquement les meilleurs paramètres par couche) avec l'**ARA (*Arbitrary-Rank Ablation*)**.
+
 ### 3.2 Ablitération vs fine-tuning vs jailbreak
 
 ### 3.3 Effets et limites
