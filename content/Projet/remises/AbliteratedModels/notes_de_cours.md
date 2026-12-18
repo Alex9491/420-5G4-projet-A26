@@ -265,9 +265,9 @@ Voici la capture complète de la version 2 d'Heretic qui illustre le fonctionnem
 La boucle est la partie écrite en anglais **Running trial 1 of 100...**.
 Il fait cette boucle 100 fois dans cet exemple pour trouver l'optimisation entre enlever le refus **Refusals** du modèle et ne pas diminuer son intelligence **KLDivergence**.
 
-{{% notice warning "Important" %}}
-Heretic ne réentraîne pas le modèle, il modifie seulement certaines couches pour enlever le refus. Tout dépend donc des requêtes que vous lui donnez et de l'optimisation qu'il trouve entre enlever le refus **Refusals** et ne pas diminuer l'intelligence du modèle **KLDivergence**.
-{{% /notice %}}
+> [!warning]
+> Heretic ne réentraîne pas le modèle, il modifie seulement certaines couches pour enlever le refus. Tout dépend donc des requêtes que vous lui donnez et de l'optimisation qu'il trouve entre enlever le refus **Refusals** et ne pas diminuer l'intelligence du modèle **KLDivergence**.
+
 
 ### 4.3 Utilisation et limites de l'outil puissant
 
@@ -318,9 +318,84 @@ heretic Qwen/Qwen3.5-4B
 
 ## 5. Boîte à sable
 
-## 5.1 Création d'une boîte à sable
+Une **boîte à sable** (sandbox) permet d'isoler un programme du reste du système. C'est un environnement isolé qui limite ce que le programme peut faire, comme restreindre l'accès aux fichiers, surveiller les connexions réseau et protéger notre machine hôte contre les virus.
 
-## 5.2 Les bonnes pratiques et les erreurs à éviter
+![Image Sandbox](/420-5G4/projet/remises/abliteratedmodels/images/Sandbox.png)
+
+
+## 5.1 Les types de boîte à sable
+
+Il existe 3 types de boîte à sable:
+
+- 1. **Manuel**: Le développeur crée son propre environnement isolé avec une machine virtuelle, un conteneur ou un endroit sécurisé pour tester le code en dehors du système principal. L'avantage de ce type de boîte à sable est que le développeur sait exactement ce qu'elle contient et maintient tout le contrôle, mais l'inconvénient est que cette approche prend beaucoup de temps à mettre en place.
+
+- 2. **Automatique**: La boîte à sable automatique utilise le même principe que la Manuel, mais la configuration est automatisée grâce à des hyperviseurs ou des gestionnaires de VM. L'avantage est que la réinitialisation après chaque test et les sauvegardes (snapshots) se font sans intervention humaine. L'inconvénient est qu'il y a moins de personnalisation.
+
+- 3. **Hybride**: Elle permet de combiner le manuel et l'automatique. L'avantage est qu'elle permet de garder le contrôle tout en automatisant les tâches répétitives. L'inconvénient est qu'elle n'est pas vraiment facile à utiliser pour les personnes qui n'ont pas encore d'expérience avec les boîtes à sable.
+
+## 5.2 Création d'une boîte à sable
+
+Maintenant qu'on sait un peu mieux ce qu'est une boîte à sable, nous allons décortiquer ce processus.
+
+Voici un exemple du processus à suivre dans VS Code pour intégrer Docker et un Dev Container :
+
+- 1. **Configuration du conteneur**: créer un fichier `devcontainer.json` qui permet de spécifier l'image Docker, les volumes montés et les extensions.
+- 2. **Lancement du conteneur**: utiliser la commande `> Dev Containers: Reopen in Container` dans **VS Code** pour lancer l'éditeur à l'intérieur du conteneur.
+- 3. **Mettre nos fichiers du projet**: lier les fichiers du projet dans le conteneur pour travailler dessus, sans permettre l'accès au reste de l'ordinateur.
+
+## 5.3 Les bénéfices d'une boîte à sable
+
+Une boîte à sable ajoute une couche de sécurité et de confort pour travailler sans risque. Voici ses principaux avantages :
+
+- 1. **Évite les attaques (zero-day)**: En mettant une boîte à sable, on a une forme de bouclier qui réduit les dommages potentiels.
+
+- 2. **Active des solutions hybrides**: Permet d'utiliser des logiciels à la fois localement et à distance.
+
+- 3. **Améliore la sécurité des autres programmes**: Permet de nous protéger contre les logiciels espions (spyware) que les antivirus ont du mal à détecter.
+
+- 4. **Sécurise la collaboration à distance**: Permet aux employés de se connecter au réseau de l'entreprise de façon sécuritaire même hors du bureau.
+
+- 5. **Réduit les risques**: Donne un support qui réduit le nombre de risques possibles.
+
+- 6. **Donne accès aux key stakeholders**: Permet à plusieurs personnes d'accéder de façon sécuritaire à l'environnement pour valider et tester le programme.
+
+- 7. **La boîte à sable renforce les autres mesures de sécurité**: Protège davantage l'entreprise avec les mesures déjà établies contre les problèmes futurs.
+
+- 8. **Analyse des menaces potentielles**: La boîte à sable permet de tester des programmes potentiellement dangereux dans un environnement sécuritaire et isolé.
+
+- 9. **Tester les programmes avant leur lancement**: Teste les programmes et permet de trouver des erreurs avant leur lancement.
+
+- 10. **Analyse des vulnérabilités**: Permet de tester nos programmes et de trouver des solutions aux problèmes dans le code.
+
+![Image Sandbox](/420-5G4/projet/remises/abliteratedmodels/images/BeneficesSandbox.png)
+
+> [!warning]
+> L'utilisation d'une boîte à sable (sandbox) est essentielle pour tester du code ou des modèles non vérifiés. La documentation de **Heretic** recommande son usage pour limiter les risques possibles.
+
+## 5.4 Les bonnes pratiques et les erreurs à éviter
+
+Il y a beaucoup de bonnes pratiques, mais il faut les connaître pour les appliquer.
+Voici une liste de bonnes pratiques à appliquer pour créer un environnement sécuritaire avec notre sandbox :
+
+- 1. **Production semblable**: Plus la boîte à sable ressemble à l'environnement de production, meilleur devient le résultat.
+
+- 2. **Automatisation de tests**: Automatiser les tests avec des scripts dans une boîte à sable permet de les lancer toujours de la même façon et de réduire les erreurs humaines.
+
+- 3. **Rafraîchissement des données**: Recharger la boîte à sable régulièrement permet de refléter l'utilisation réelle actuelle.
+
+- 4. **Isolation complète**: Séparer la boîte à sable de la production empêche les tests de toucher aux vrais systèmes et aux vraies données.
+
+- 5. **Comportement de production**: Recréer le comportement réel de la production pour bien savoir si le fonctionnement est bon.
+
+- 6. **Passerelles et proxies**: Permet de refléter leur vrai impact sur les intégrations.
+
+Voici une liste des erreurs à éviter:
+
+- 1. **Ressource**: L'environnement isolé doit avoir son propre CPU, memoire et stockage.
+
+- 2. **Utilisation du disque**: Les copies de données et les disques virtuels s'accumulent et finissent par remplir le stockage si on ne les nettoie pas.
+
+- 3. **Trop d'étapes manuelles**: Si la boîte à sable est trop lente ou compliquée à utiliser, les gens vont juste l'ignorer et tester directement sur leur ordinateur.
 
 ## 6. Conclusion
 
