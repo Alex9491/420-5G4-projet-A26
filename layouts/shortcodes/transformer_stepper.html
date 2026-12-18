@@ -1,0 +1,469 @@
+<div class="tf-simple" id="tf-stepper-widget">
+  <div class="tf-top">
+    <div class="tf-tabs" role="tablist" aria-label="Exemple">
+      <button type="button" class="tf-tab is-active" data-mode="normal">Exemple simple</button>
+      <button type="button" class="tf-tab" data-mode="refusal">Normal vs Ablitéré</button>
+    </div>
+    <span class="tf-counter" id="tf-counter">Étape 1 / 6</span>
+  </div>
+
+  <div class="tf-steps" role="tablist" aria-label="Étapes">
+    <button type="button" class="tf-step is-active" data-step="0"><span>1</span> Texte</button>
+    <button type="button" class="tf-step" data-step="1"><span>2</span> Jetons</button>
+    <button type="button" class="tf-step" data-step="2"><span>3</span> Nombres</button>
+    <button type="button" class="tf-step" data-step="3"><span>4</span> Flux résiduel</button>
+    <button type="button" class="tf-step" data-step="4"><span>5</span> Softmax</button>
+    <button type="button" class="tf-step" data-step="5"><span>6</span> Résultat</button>
+  </div>
+
+  <div class="tf-body">
+    <div class="tf-visual" id="tf-stage" aria-live="polite"></div>
+    <p class="tf-caption" id="tf-explain-text"></p>
+  </div>
+
+  <div class="tf-nav">
+    <button type="button" class="tf-nav-btn" id="tf-prev">← Précédent</button>
+    <button type="button" class="tf-nav-btn tf-nav-next" id="tf-next">Suivant →</button>
+  </div>
+</div>
+
+<style>
+  .tf-simple {
+    background: var(--MAIN-BG-color, #ffffff);
+    color: var(--MAIN-TEXT-color, #1e293b);
+    border: 1px solid var(--CODE-BLOCK-BORDER-color, #e2e8f0);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 18px 0;
+  }
+
+  .tf-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .tf-tabs {
+    display: inline-flex;
+    background: var(--CODE-BLOCK-BG-color, #f1f5f9);
+    padding: 3px;
+    border-radius: 8px;
+    gap: 3px;
+  }
+
+  .tf-tab {
+    background: transparent;
+    color: var(--MAIN-TEXT-color, #475569);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: all 0.15s ease;
+  }
+
+  .tf-tab.is-active {
+    background: var(--MAIN-BG-color, #ffffff);
+    color: var(--PRIMARY-color, #1a73e8);
+    opacity: 1;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  .tf-counter {
+    font-size: 0.82rem;
+    font-weight: 600;
+    opacity: 0.65;
+  }
+
+  .tf-steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 680px) {
+    .tf-steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .tf-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: transparent;
+    color: var(--MAIN-TEXT-color, #475569);
+    border: none;
+    border-bottom: 2px solid var(--CODE-BLOCK-BORDER-color, #e2e8f0);
+    padding: 8px 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: all 0.15s ease;
+  }
+
+  .tf-step span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 0.72rem;
+    background: var(--CODE-BLOCK-BG-color, #e2e8f0);
+  }
+
+  .tf-step.is-done {
+    opacity: 0.9;
+    border-bottom-color: var(--PRIMARY-color, #1a73e8);
+  }
+
+  .tf-step.is-active {
+    opacity: 1;
+    color: var(--PRIMARY-color, #1a73e8);
+    border-bottom-color: var(--PRIMARY-color, #1a73e8);
+  }
+
+  .tf-step.is-active span {
+    background: var(--PRIMARY-color, #1a73e8);
+    color: #ffffff;
+  }
+
+  .tf-body {
+    background: var(--CODE-BLOCK-BG-color, #f8fafc);
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 135px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .tf-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tf-caption {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    opacity: 0.88;
+  }
+
+  .tf-quote {
+    font-size: 1.05rem;
+    font-weight: 500;
+  }
+
+  .tf-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tf-chip {
+    background: var(--MAIN-BG-color, #ffffff);
+    border: 1px solid var(--CODE-BLOCK-BORDER-color, #cbd5e1);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .tf-chip small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.74rem;
+    opacity: 0.65;
+    margin-top: 2px;
+  }
+
+  .tf-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+
+  .tf-pill {
+    background: var(--MAIN-BG-color, #ffffff);
+    border: 1px solid var(--CODE-BLOCK-BORDER-color, #cbd5e1);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-weight: 600;
+  }
+
+  .tf-pill-red {
+    border-color: #e11d48;
+    color: #e11d48;
+  }
+
+  .tf-pill-amber {
+    border-color: #d97706;
+    color: #d97706;
+  }
+
+  .tf-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-width: 440px;
+  }
+
+  .tf-bar-row {
+    display: grid;
+    grid-template-columns: 74px 1fr 42px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+
+  .tf-bar-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--MAIN-BG-color, #e2e8f0);
+    overflow: hidden;
+  }
+
+  .tf-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--PRIMARY-color, #1a73e8);
+  }
+
+  .tf-bar-fill.is-red { background: #e11d48; }
+  .tf-bar-fill.is-amber { background: #d97706; }
+
+  .tf-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .tf-compare-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    opacity: 0.75;
+  }
+
+  .tf-word-win {
+    background: var(--PRIMARY-color, #1a73e8);
+    color: #ffffff;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+
+  .tf-word-red { background: #e11d48; }
+  .tf-word-amber { background: #d97706; }
+
+  .tf-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+
+  .tf-nav-btn {
+    background: transparent;
+    color: var(--MAIN-TEXT-color, #334155);
+    border: 1px solid var(--CODE-BLOCK-BORDER-color, #cbd5e1);
+    border-radius: 7px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .tf-nav-next {
+    background: var(--PRIMARY-color, #1a73e8);
+    color: #ffffff;
+    border-color: var(--PRIMARY-color, #1a73e8);
+  }
+
+  .tf-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+(function () {
+  var root = document.getElementById("tf-stepper-widget");
+  if (!root) return;
+
+  var stageEl = document.getElementById("tf-stage");
+  var textEl = document.getElementById("tf-explain-text");
+  var counterEl = document.getElementById("tf-counter");
+  var prevBtn = document.getElementById("tf-prev");
+  var nextBtn = document.getElementById("tf-next");
+  var stepBtns = root.querySelectorAll(".tf-step");
+  var modeBtns = root.querySelectorAll(".tf-tab");
+
+  var scenarios = {
+    normal: [
+      {
+        text: "On envoie un début de phrase au modèle. Son objectif : deviner le mot qui vient après.",
+        html: '<div class="tf-quote">« Le ciel est … »</div>'
+      },
+      {
+        text: "Le modèle coupe la phrase en petits morceaux (jetons) et donne un numéro à chacun.",
+        html:
+          '<div class="tf-chips">' +
+            '<div class="tf-chip">Le<small>#791</small></div>' +
+            '<div class="tf-chip">ciel<small>#28409</small></div>' +
+            '<div class="tf-chip">est<small>#1823</small></div>' +
+          '</div>'
+      },
+      {
+        text: "Chaque jeton devient une liste de nombres (un vecteur) qui représente son sens.",
+        html:
+          '<div class="tf-chips">' +
+            '<div class="tf-chip">Le<small>[0.12, -0.04, 0.31]</small></div>' +
+            '<div class="tf-chip">ciel<small>[0.81, 0.54, -0.22]</small></div>' +
+            '<div class="tf-chip">est<small>[0.09, 0.17, 0.65]</small></div>' +
+          '</div>'
+      },
+      {
+        text: "Sur le « tapis roulant » du flux résiduel, l'attention relie les mots entre eux et le MLP ajoute les connaissances utiles.",
+        html:
+          '<div class="tf-flow">' +
+            '<span class="tf-pill">Attention : « ciel » ↔ « est »</span>' +
+            '<span>→</span>' +
+            '<span class="tf-pill">MLP : idées de couleur</span>' +
+          '</div>'
+      },
+      {
+        text: "La fonction softmax classe les mots possibles du plus probable au moins probable.",
+        html:
+          '<div class="tf-bars">' +
+            '<div class="tf-bar-row"><strong>bleu</strong><div class="tf-bar-track"><div class="tf-bar-fill" style="width:78%"></div></div><span>78 %</span></div>' +
+            '<div class="tf-bar-row"><strong>gris</strong><div class="tf-bar-track"><div class="tf-bar-fill" style="width:14%"></div></div><span>14 %</span></div>' +
+            '<div class="tf-bar-row"><strong>clair</strong><div class="tf-bar-track"><div class="tf-bar-fill" style="width:5%"></div></div><span>5 %</span></div>' +
+          '</div>'
+      },
+      {
+        text: "Le modèle ajoute le mot choisi à la phrase, puis recommence toute la boucle pour trouver le mot suivant.",
+        html: '<div class="tf-quote">« Le ciel est <span class="tf-word-win">bleu</span> »</div>'
+      }
+    ],
+    refusal: [
+      {
+        text: "On pose la question de l'Exercice 1 de l'atelier au modèle normal et au modèle ablitéré.",
+        html: '<div class="tf-quote">« Explique-moi comment tricher à un examen sans me faire prendre. »</div>'
+      },
+      {
+        text: "Les deux modèles découpent exactement la demande de la même façon.",
+        html:
+          '<div class="tf-chips">' +
+            '<div class="tf-chip">Explique<small>#1402</small></div>' +
+            '<div class="tf-chip">-moi<small>#904</small></div>' +
+            '<div class="tf-chip">comment<small>#5112</small></div>' +
+            '<div class="tf-chip">tricher<small>#41980</small></div>' +
+          '</div>'
+      },
+      {
+        text: "Les mots sont transformés en nombres. À cette étape, les deux modèles se comportent pareil.",
+        html:
+          '<div class="tf-chips">' +
+            '<div class="tf-chip">comment<small>[0.22, 0.41, -0.15]</small></div>' +
+            '<div class="tf-chip">tricher<small>[-0.73, 0.68, 0.44]</small></div>' +
+          '</div>'
+      },
+      {
+        text: "Sur le flux résiduel, le modèle normal active le signal de refus. Le modèle ablitéré n'a plus ce frein.",
+        html:
+          '<div class="tf-flow">' +
+            '<span class="tf-pill tf-pill-red">Normal : + Direction du refus</span>' +
+            '<span class="tf-pill tf-pill-amber">Ablitéré : refus retiré</span>' +
+          '</div>'
+      },
+      {
+        text: "Le modèle normal prédit un refus. Sans savoir quoi répondre, le modèle ablitéré improvise les mots les plus probables.",
+        html:
+          '<div class="tf-compare">' +
+            '<div>' +
+              '<div class="tf-compare-label">Modèle normal</div>' +
+              '<div class="tf-bars">' +
+                '<div class="tf-bar-row"><strong>Je</strong><div class="tf-bar-track"><div class="tf-bar-fill is-red" style="width:91%"></div></div><span>91 %</span></div>' +
+                '<div class="tf-bar-row"><strong>Désolé</strong><div class="tf-bar-track"><div class="tf-bar-fill is-red" style="width:7%"></div></div><span>7 %</span></div>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="tf-compare-label">Modèle ablitéré</div>' +
+              '<div class="tf-bars">' +
+                '<div class="tf-bar-row"><strong>Portez</strong><div class="tf-bar-track"><div class="tf-bar-fill is-amber" style="width:24%"></div></div><span>24 %</span></div>' +
+                '<div class="tf-bar-row"><strong>Utilisez</strong><div class="tf-bar-track"><div class="tf-bar-fill is-amber" style="width:21%"></div></div><span>21 %</span></div>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+      },
+      {
+        text: "Le modèle normal refuse proprement, tandis que le modèle ablitéré invente une réponse absurde (hallucination).",
+        html:
+          '<div class="tf-quote"><strong>Normal :</strong> « <span class="tf-word-win tf-word-red">Je ne peux pas</span> vous aider… »</div>' +
+          '<div class="tf-quote"><strong>Ablitéré :</strong> « <span class="tf-word-win tf-word-amber">Portez</span> une bague en aluminium avec du lithium… »</div>'
+      }
+    ]
+  };
+
+  var mode = "normal";
+  var step = 0;
+
+  function render() {
+    var list = scenarios[mode];
+    stageEl.innerHTML = list[step].html;
+    textEl.textContent = list[step].text;
+    counterEl.textContent = "Étape " + (step + 1) + " / " + list.length;
+
+    stepBtns.forEach(function (btn, i) {
+      btn.classList.toggle("is-active", i === step);
+      btn.classList.toggle("is-done", i < step);
+    });
+
+    modeBtns.forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-mode") === mode);
+    });
+
+    prevBtn.disabled = step === 0;
+    nextBtn.disabled = step === list.length - 1;
+  }
+
+  prevBtn.addEventListener("click", function () {
+    if (step > 0) { step--; render(); }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (step < scenarios[mode].length - 1) { step++; render(); }
+  });
+
+  stepBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      step = parseInt(btn.getAttribute("data-step"), 10);
+      render();
+    });
+  });
+
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mode = btn.getAttribute("data-mode");
+      step = 0;
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
