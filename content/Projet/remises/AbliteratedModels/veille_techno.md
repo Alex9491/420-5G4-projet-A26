@@ -369,6 +369,37 @@ Contient des informations sur la façon de créer une boîte à sable sous forme
 
 Contient l'information sur les bénéfices d'une boîte à sable.
 
+- *Anthropic: Policy on the AI Exponential* https://www.anthropic.com/policy-on-the-ai-exponential
+
+Mentionné dans l'introduction pour les restrictions sur la recherche en IA.
+
+- *Vals AI: US AI Regulation 2026* https://www.vals.ai/content/state-of-ai-regulation-us
+
+Mentionné dans l'introduction pour les restrictions gouvernementales sur les modèles ouverts.
+
+- *Anthropic: Measuring AI capabilities in intelligence targeting and conventional weapons* https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities
+
+Contient des informations sur les logiciels de guidage de roquettes et de missiles.
+
+- *CrowdStrike: What Is ARTEX?* https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-int
+- *Anthropic: Policy on the AI Exponential* https://www.anthropic.com/policy-on-the-ai-exponential
+
+Mentionné dans l'introduction pour les restrictions sur la recherche en IA.
+
+- *Vals AI: US AI Regulation 2026* https://www.vals.ai/content/state-of-ai-regulation-us
+
+Mentionné dans l'introduction pour les restrictions gouvernementales sur les modèles ouverts.
+
+- *Anthropic: Measuring AI capabilities in intelligence targeting and conventional weapons* https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities
+
+Contient des informations sur les logiciels de guidage de roquettes et de missiles.
+
+- *CrowdStrike: What Is ARTEX?* https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/
+
+Contient des informations sur les cyberattaques massives avec ARTEX.elligence/artex/
+
+Contient des informations sur les cyberattaques massives avec ARTEX.
+
 
 ## Quelques sources réseaux sociaux / chaine youtube
 - *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk

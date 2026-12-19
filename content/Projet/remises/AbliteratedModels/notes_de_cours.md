@@ -427,3 +427,8 @@ https://optuna.org/
 https://sensfrx.ai/blog/sandboxing
 https://blog.palaimon.io/posts/coding-agents-sandboxing-best-practices/
 https://www.spiceworks.com/security/what-is-sandboxing/
+
+https://www.anthropic.com/policy-on-the-ai-exponential
+https://www.vals.ai/content/state-of-ai-regulation-us
+https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities
+https://www.crowdstrike.com/en-us/cybersecurity-101/artificial-intelligence/artex/
