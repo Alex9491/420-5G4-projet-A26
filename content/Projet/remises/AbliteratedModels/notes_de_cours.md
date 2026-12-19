@@ -418,3 +418,6 @@ https://www.reddit.com/r/LocalLLaMA/comments/1oymku1/heretic_fully_automatic_cen
 https://ai.miraheze.org/wiki/Heretic
 https://optuna.org/
 
+https://sensfrx.ai/blog/sandboxing
+https://blog.palaimon.io/posts/coding-agents-sandboxing-best-practices/
+https://www.spiceworks.com/security/what-is-sandboxing/

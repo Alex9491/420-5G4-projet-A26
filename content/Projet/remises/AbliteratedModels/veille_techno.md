@@ -357,6 +357,18 @@ Contient un historique du projet ainsi que des informations utiles pour la réda
 
 Contient le framework d'optimisation d'hyperparamètres utilisé par Heretic.
 
+- *Sensfrx: Sandboxing* https://sensfrx.ai/blog/sandboxing
+
+Contient des informations sur les bonnes et mauvaises pratiques d'une boîte à sable ainsi que sa définition.
+
+- *Palaimon: Coding Agents Sandboxing Best Practices* https://blog.palaimon.io/posts/coding-agents-sandboxing-best-practices/
+
+Contient des informations sur la façon de créer une boîte à sable sous forme de Dev Container.
+
+- *Spiceworks: What is Sandboxing?* https://www.spiceworks.com/security/what-is-sandboxing/
+
+Contient l'information sur les bénéfices d'une boîte à sable.
+
 
 ## Quelques sources réseaux sociaux / chaine youtube
 - *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk
