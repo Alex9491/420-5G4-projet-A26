@@ -335,7 +335,13 @@ Cet article scientifique a été utilisé par Gemini et Claude.
 
 ## Le corpus pour les notes de cours
 - *Qu’est-ce qu’un LLM?* https://www.ibm.com/fr-fr/think/topics/large-language-models
-- *Qu’est ce qu’un réseau de neurones ?* https://www.data-bird.co/blog/reseaux-de-neurones?_utmw=1
+
+Contient beaucoup d'informations sur ce qu'est un LLM et ce qu'il comporte.
+
+- *Qu’est-ce qu’un réseau de neurones ?* https://www.data-bird.co/blog/reseaux-de-neurones?_utmw=1
+
+Contient des informations sur ce qu'est un réseau de neurones, son fonctionnement et les différents types de réseaux de neurones.
+
 
 - *Tutoriel officiel d'Heretic* https://heretic-project.org/tutorial
 

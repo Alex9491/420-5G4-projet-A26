@@ -415,19 +415,23 @@ https://notholy.com/en/blog/jailbreak-vs-fine-tune-vs-abliteration
 Multiple methods
 https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration
 
+LLM et reseaux de neurones
 https://www.ibm.com/fr-fr/think/topics/large-language-models
 https://www.data-bird.co/blog/reseaux-de-neurones?_utmw=1
 
+Heretic
 https://heretic-project.org/tutorial
 https://github.com/p-e-w/heretic
 https://www.reddit.com/r/LocalLLaMA/comments/1oymku1/heretic_fully_automatic_censorship_removal_for/
 https://ai.miraheze.org/wiki/Heretic
 https://optuna.org/
 
+Boîte à sable
 https://sensfrx.ai/blog/sandboxing
 https://blog.palaimon.io/posts/coding-agents-sandboxing-best-practices/
 https://www.spiceworks.com/security/what-is-sandboxing/
 
+Annonce anthropic et ARTEX
 https://www.anthropic.com/policy-on-the-ai-exponential
 https://www.vals.ai/content/state-of-ai-regulation-us
 https://www.anthropic.com/research/intelligence-targeting-conventional-weapons-capabilities
