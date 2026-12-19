@@ -337,6 +337,27 @@ Cet article scientifique a été utilisé par Gemini et Claude.
 - *Qu’est-ce qu’un LLM?* https://www.ibm.com/fr-fr/think/topics/large-language-models
 - *Qu’est ce qu’un réseau de neurones ?* https://www.data-bird.co/blog/reseaux-de-neurones?_utmw=1
 
+- *Tutoriel officiel d'Heretic* https://heretic-project.org/tutorial
+
+Contient un tutoriel complet sur l'installation, les spécifications matérielles requises et le lancement d'Heretic.
+
+- *Dépôt GitHub d'Heretic (p-e-w/heretic)* https://github.com/p-e-w/heretic
+
+Contient le README complet d'Heretic, l'ensemble des fonctionnalités possibles ainsi que son fonctionnement.
+
+- *Annonce officielle d'Heretic sur Reddit (r/LocalLLaMA)* https://www.reddit.com/r/LocalLLaMA/comments/1oymku1/heretic_fully_automatic_censorship_removal_for/
+
+Contient la date de publication ainsi que la capture d'écran d'Heretic version 1.
+
+- *Page wiki d'Heretic (ai.miraheze.org)* https://ai.miraheze.org/wiki/Heretic
+
+Contient un historique du projet ainsi que des informations utiles pour la rédaction sur ce que comporte Heretic.
+
+- *Site officiel d'Optuna* https://optuna.org/
+
+Contient le framework d'optimisation d'hyperparamètres utilisé par Heretic.
+
+
 ## Quelques sources réseaux sociaux / chaine youtube
 - *Abliterated =! uncensored* https://www.youtube.com/shorts/8ieUxrGCRmk
 - *Whats a abliterated model?* https://www.youtube.com/shorts/7EOZ1cyVOeo
