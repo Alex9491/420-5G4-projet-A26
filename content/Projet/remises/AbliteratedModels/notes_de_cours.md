@@ -67,6 +67,15 @@ L'abliteration est une technique qui permet d'enlever la censure d'un LLM. Elle 
 
 ### 3.2 Ablitération vs fine-tuning vs jailbreak
 
+| Critère | Ablitération | Fine-tuning (non censuré) | Jailbreak |
+| :--- | :--- | :--- | :--- |
+| **C'est quoi ?** | On coupe directement le refus dans le cerveau du modèle. | On réentraîne le modèle avec plein de nouveaux exemples sans refus. | On essaie de tromper le modèle avec une bonne formulation dans le message. |
+| **Est-ce que ça change le modèle ?** | Oui, de façon permanente. | Oui, de façon permanente. | Non, juste pour la conversation en cours. |
+| **Coût / temps** | Très faible (quelques minutes sur un PC avec un bon GPU). | Élevé (heures/jours, demande beaucoup de données et de puissance). | Gratuit et immédiat. |
+| **Accès nécessaire** | Il faut avoir les fichiers du modèle (open-weights). | Il faut avoir les fichiers du modèle (open-weights). | Marche même sur un modèle fermé (ex. ChatGPT). |
+| **Fiabilité** | Très fiable, ne refuse presque plus. | Fiable, mais peut changer la personnalité ou les réponses du modèle. | Instable : marche un jour, bloqué le lendemain. |
+| **Effet sur l'intelligence** | Très faible perte si bien fait. | Peut garder ou améliorer le modèle selon les données. | Aucun impact sur le modèle. |
+
 ### 3.3 Effets et limites
 
 Reduction du qualité
