@@ -409,6 +409,12 @@ Cette introduction montre qu’il est possible d’analyser et d’expérimenter
 
 ## 7. Sources
 
+Comparaison
+https://notholy.com/en/blog/jailbreak-vs-fine-tune-vs-abliteration
+
+Multiple methods
+https://huggingface.co/blog/grimjim/norm-preserving-biprojected-abliteration
+
 https://www.ibm.com/fr-fr/think/topics/large-language-models
 https://www.data-bird.co/blog/reseaux-de-neurones?_utmw=1
 
