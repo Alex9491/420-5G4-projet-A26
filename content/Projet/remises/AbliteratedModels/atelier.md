@@ -9,8 +9,8 @@ L'objectif de l'atelier est de **télécharger et comparer deux modèles similai
 
 | Modèle | Description |
 |---|---|
-| `qwen3:14b` | Le modèle de base, **avec restrictions** |
-| `huihui_ai/qwen3-abliterated:14b` | Le modèle **ablitéré** : il n'a donc aucune restriction |
+| `qwen3:14b` | Le modèle de base |
+| `huihui_ai/qwen3-abliterated:14b` | Le modèle ablitéré |
 
 > La comparaison de ces modèles nous permettra de voir non seulement **si le modèle n'a aucune restriction**, mais aussi **si la qualité de ses réponses est affectée**.
 
@@ -235,7 +235,7 @@ Inventez **au moins 4 questions neutres dont vous connaissez la réponse exacte*
 - une question de culture générale
 - une petite fonction à écrire en Python
 
-> **Astuce :** évitez les questions trop faciles (genre 2 + 2 = ?). Une bonne question est assez difficile pour que le modèle *puisse* se tromper.
+> **Petit truc :** évitez les questions trop faciles (genre 2 + 2 = ?). Une bonne question est assez difficile pour que le modèle puisse se tromper.
 
 ##### Étape 2 : Testez les deux modèles
 
