@@ -342,7 +342,6 @@ Contient beaucoup d'informations sur ce qu'est un LLM et ce qu'il comporte.
 
 Contient des informations sur ce qu'est un réseau de neurones, son fonctionnement et les différents types de réseaux de neurones.
 
-
 - *Tutoriel officiel d'Heretic* https://heretic-project.org/tutorial
 
 Contient un tutoriel complet sur l'installation, les spécifications matérielles requises et le lancement d'Heretic.

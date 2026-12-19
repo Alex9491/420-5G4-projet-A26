@@ -76,7 +76,7 @@ L'abliteration est une technique qui permet d'enlever la censure d'un LLM. Elle 
 | **Fiabilité** | Très fiable, ne refuse presque plus. | Fiable, mais peut changer la personnalité ou les réponses du modèle. | Instable : marche un jour, bloqué le lendemain. |
 | **Effet sur l'intelligence** | Très faible perte si bien fait. | Peut garder ou améliorer le modèle selon les données. | Aucun impact sur le modèle. |
 
-### 3.3 Enjeux éthiques et légaux
+### 3.3 Enjeux éthiques et légaux (Cas d'utilisation)
 
 On devrait se demander si tout le monde devrait avoir accès à ce genre de technologie, qui est maintenant capable de faire le travail d'une équipe de spécialistes en une minute. Un exemple de mauvaise utilisation est lorsque Anthropic a découvert que des gens codaient un logiciel de ciblage automatique de roquettes (bomb) avec leur IA. Un autre exemple serait des gens qui utilisent un outil comme ARTEX pour lancer des cyberattaques massives. D'un autre côté, on peut aussi utiliser cette technologie de manière intelligente pour trouver et corriger ces failles de sécurité. 
 
