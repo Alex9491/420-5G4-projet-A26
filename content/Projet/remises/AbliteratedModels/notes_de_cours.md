@@ -395,6 +395,16 @@ Voici une liste des erreurs à éviter:
 
 ## 6. Conclusion
 
-Cette introduction montre qu’il est possible d’analyser et d’expérimenter l’ablitération des LLM en combinant des concepts de l’architecture Transformer avec des outils d’automatisation accessibles comme Heretic. Au début, on commence par les principes des modèles qui consistent en l'alignement, les poids et les mécanismes de refus, puis on se tourne vers des outils comme Heretic pour automatiser ce processus et obtenir de meilleurs résultats. Finalement, on isole le tout dans une boîte à sable. Cela offre une bonne compréhension de ce que sont les modèles ablitérés.
+Cette introduction montre qu’il est possible d’analyser et d’expérimenter l’ablitération des LLM en combinant des concepts de l’architecture Transformer avec des outils d’automatisation accessibles comme Heretic. Au début, on commence par les principes des modèles qui consistent en l'alignement, les poids et les mécanismes de refus, puis on se tourne vers des outils comme Heretic pour automatiser ce processus et obtenir de meilleurs résultats. Finalement, on isole le tout dans une boîte à sable. Cela offre une bonne compréhension de ce que sont les modèles ablitérés et vous prépare maintenant à mettre en pratique les notions apprises dans l'atelier.
 
 ## 7. Sources
+
+https://www.ibm.com/fr-fr/think/topics/large-language-models
+https://www.data-bird.co/blog/reseaux-de-neurones?_utmw=1
+
+https://heretic-project.org/tutorial
+https://github.com/p-e-w/heretic
+https://www.reddit.com/r/LocalLLaMA/comments/1oymku1/heretic_fully_automatic_censorship_removal_for/
+https://ai.miraheze.org/wiki/Heretic
+https://optuna.org/
+
